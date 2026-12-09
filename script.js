@@ -96,8 +96,8 @@
   ];
 
   const formacao = [
-    ["2022 – em curso", "Bacharelado em Engenharia de Software", "UTFPR · Universidade Tecnológica Federal do Paraná, Cornélio Procópio"],
-    ["2024 – 2025", "Formação em TIC · 960 horas", "Talento Tech-PR / UEPG · conceito final 9,25 · web, mobile, Python, POO e banco de dados"]
+    ["2022 – em curso", "Bacharelado em Engenharia de Software", "Universidade Tecnológica Federal do Paraná · Cornélio Procópio", ["UTFPR", "Em curso"]],
+    ["2024 – 2025", "Formação em TIC", "Talento Tech-PR / UEPG · web, mobile, Python, POO e banco de dados", ["960 horas", "Conceito 9,25"]]
   ];
 
   const certificados = [
@@ -182,21 +182,43 @@
     <div class="skills__row"><span class="skills__name">${grupo}</span><div class="tags">${itens.map((t) => `<span class="tag">${t}</span>`).join("")}</div></div>`).join("");
 
   // Formação
-  $("#edu").innerHTML = formacao.map(([periodo, curso, inst]) => `
-    <article class="edu__item rv"><span class="edu__when">${periodo}</span><h3>${curso}</h3><p>${inst}</p></article>`).join("");
+  $("#edu").innerHTML = formacao.map(([periodo, curso, inst, tags]) => `
+    <article class="degree">
+      <span class="degree__when">${periodo}</span>
+      <h3>${curso}</h3>
+      <p>${inst}</p>
+      <div class="degree__tags">${tags.map((t) => `<span>${t}</span>`).join("")}</div>
+    </article>`).join("");
 
   $("#certs").innerHTML = certificados.map((c, n) => `
-    <article class="cert rv">
-      <button class="cert__thumb" data-cert="${n}" aria-label="Ampliar certificado ${c.nome}">
-        <img src="${c.paginas[0]}" alt="Certificado ${c.nome}" loading="lazy">
-        <span class="cert__zoom">Ampliar</span>
+    <li>
+      <button class="cert-row" data-cert="${n}" data-thumb="${c.paginas[0]}" aria-label="Ver certificado ${c.nome}">
+        <span class="cert-row__num">${String(n + 1).padStart(2, "0")}</span>
+        <img class="cert-row__thumb" src="${c.paginas[0]}" alt="" loading="lazy">
+        <span class="cert-row__text">
+          <strong>${c.nome}</strong>
+          <span>${c.org} · ${c.data}</span>
+          <small>${c.info}${c.paginas.length > 1 ? " · " + c.paginas.length + " páginas" : ""}</small>
+        </span>
+        <span class="cert-row__go" aria-hidden="true">↗</span>
       </button>
-      <div class="cert__info">
-        <span class="cert__org">${c.org} · ${c.data}</span>
-        <strong>${c.nome}</strong>
-        <span>${c.info}${c.paginas.length > 1 ? " · " + c.paginas.length + " páginas" : ""}</span>
-      </div>
-    </article>`).join("");
+    </li>`).join("");
+
+  // Prévia do certificado que acompanha o mouse
+  const previa = $("#cert-preview");
+  const temMouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (temMouse) {
+    $("#certs").addEventListener("pointerover", (e) => {
+      const b = e.target.closest(".cert-row");
+      if (!b) return;
+      previa.src = b.dataset.thumb;
+      previa.classList.add("on");
+    });
+    $("#certs").addEventListener("pointerleave", () => previa.classList.remove("on"));
+    $("#certs").addEventListener("pointermove", (e) => {
+      previa.style.transform = `translate(${e.clientX + 24}px, ${e.clientY - 90}px)`;
+    });
+  }
 
   // Visualizador de certificados
   const viewer = $("#viewer");
@@ -222,7 +244,7 @@
   const passo = (d) => { atual = (atual + d + certificados.length) % certificados.length; pagina = 0; mostrar(); };
   $("#certs").addEventListener("click", (e) => {
     const b = e.target.closest("[data-cert]");
-    if (b) abrir(Number(b.dataset.cert));
+    if (b) { previa.classList.remove("on"); abrir(Number(b.dataset.cert)); }
   });
   $("#v-close").addEventListener("click", fechar);
   $("#v-prev").addEventListener("click", () => passo(-1));
@@ -302,7 +324,7 @@
   addEventListener("scroll", aoRolar, { passive: true });
 
   // Brilho que segue o mouse nos cards
-  document.querySelectorAll(".project, .cert").forEach((el) => {
+  document.querySelectorAll(".project").forEach((el) => {
     el.addEventListener("pointermove", (e) => {
       const r = el.getBoundingClientRect();
       el.style.setProperty("--mx", `${e.clientX - r.left}px`);

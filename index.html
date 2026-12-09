@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
   <script>
     // aplica o tema salvo antes de desenhar a página
     try { const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -149,17 +149,23 @@
 
     <!-- FORMAÇÃO -->
     <section id="formacao" class="sec sec--alt">
-      <div class="wrap">
-        <header class="head head--split rv">
-          <div>
-            <p class="eyebrow">03 / Formação</p>
-            <h2>O que eu estudei.</h2>
+      <div class="wrap study">
+        <div class="study__intro rv">
+          <p class="eyebrow">03 / Formação</p>
+          <h2 class="study__title">Sempre<br><span class="accent">aprendendo.</span></h2>
+          <p class="study__lead">A graduação, a formação técnica e os cursos que fiz pelo caminho.</p>
+          <div class="degrees" id="edu"></div>
+        </div>
+
+        <div class="study__certs rv">
+          <div class="study__head">
+            <p class="about__label">Certificados</p>
+            <span class="study__hint">Clique para ver o certificado</span>
           </div>
-          <p>A graduação e os cursos que fiz pelo caminho. Clique em um certificado para ver em tamanho grande.</p>
-        </header>
-        <div class="edu" id="edu"></div>
-        <div class="certs" id="certs"></div>
+          <ol class="cert-list" id="certs"></ol>
+        </div>
       </div>
+      <img class="cert-preview" id="cert-preview" alt="" aria-hidden="true">
     </section>
 
     <!-- CONTATO -->
@@ -208,6 +214,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>
