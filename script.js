@@ -31,15 +31,15 @@
       codigo: "https://github.com/lucacoxta/site-atletica-furia"
     },
     {
-      nome: "HIM!® Sneakers",
-      tipo: "E-commerce (vitrine)",
+      nome: "HIM! Sneakers",
+      tipo: "E-commerce (loja fictícia)",
       img: "assets/projetos/him.jpg",
       url: "lucacoxta.github.io/him-sneakers",
-      resumo: "Vitrine de uma marca de sneakers inspirada na cultura urbana, com identidade visual própria.",
-      desafio: "Apresentar produtos e a história da marca com uma navegação simples e visual forte.",
-      solucao: "Catálogo com imagens e preços, página de detalhes do produto e seções de vídeos, contato, trabalhe conosco e história.",
-      qualidade: "Estrutura em 6 páginas com menu único, layout responsivo e publicação no GitHub Pages.",
-      stack: ["HTML", "CSS", "GitHub Pages"],
+      resumo: "Loja virtual de sneakers inspirada na cultura urbana, com catálogo, página de produto e carrinho.",
+      desafio: "Fazer uma loja que funcionasse de verdade no navegador, sem backend e sem framework.",
+      solucao: "Catálogo gerado a partir de dados em JavaScript, com filtro e ordenação, uma página de produto para todos os tênis e carrinho lateral salvo no localStorage.",
+      qualidade: "GIFs de 77 MB convertidos em vídeos de 3 MB, layout responsivo, validação de formulários e acessibilidade.",
+      stack: ["HTML", "CSS", "JavaScript", "localStorage"],
       site: "https://lucacoxta.github.io/him-sneakers/",
       codigo: "https://github.com/lucacoxta/him-sneakers"
     },
