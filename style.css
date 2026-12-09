@@ -145,6 +145,8 @@ h2 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -.03
 .badge--g { border-color: rgba(126,217,87,.4); color: var(--green); background: rgba(126,217,87,.07); }
 .case h3 { font-size: clamp(24px, 2.6vw, 32px); font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 .case__lead { color: var(--soft); margin: 12px 0 18px; }
+.case__ctx { margin-top: 10px; font: 500 .78rem/1.4 var(--mono, "IBM Plex Mono", monospace); color: var(--green); letter-spacing: .02em; }
+.case__ctx + .case__lead { margin-top: 8px; }
 .case dl { display: grid; gap: 12px; margin-bottom: 20px; }
 .case dl div { display: grid; grid-template-columns: 88px 1fr; gap: 14px; }
 .case dt { font-family: var(--mono); font-size: 12px; color: var(--green); padding-top: 3px; }

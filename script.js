@@ -6,6 +6,7 @@
     {
       nome: "Campus Connect",
       tipo: "Aplicação web",
+      contexto: "Projeto da disciplina de Gerência de Configuração e Manutenção de Software · UTFPR",
       destaque: "Projeto em destaque",
       img: "assets/projetos/campus-connect.jpg",
       url: "lucacoxta.github.io/campus-connect",
@@ -33,6 +34,7 @@
     {
       nome: "HIM! Sneakers",
       tipo: "E-commerce (loja fictícia)",
+      contexto: "Projeto final da disciplina de Programação Web Front-end · UTFPR",
       img: "assets/projetos/him.jpg",
       url: "lucacoxta.github.io/him-sneakers",
       resumo: "Loja virtual de sneakers inspirada na cultura urbana, com catálogo, página de produto e carrinho.",
@@ -138,6 +140,7 @@
           <span class="badge">${p.tipo}</span>
         </div>
         <h3>${p.nome}</h3>
+        ${p.contexto ? `<p class="case__ctx">${p.contexto}</p>` : ""}
         <p class="case__lead">${p.resumo}</p>
         <dl>
           <div><dt>a ideia</dt><dd>${p.desafio}</dd></div>
