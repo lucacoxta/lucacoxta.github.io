@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=14">
   <script>
     // aplica o tema salvo antes de desenhar a página
     try { const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -194,16 +194,13 @@
 
             <p class="clock"><span class="clock__dot"></span><span data-en="Right now in Cornélio Procópio, Brazil:">Agora em Cornélio Procópio:</span> <strong id="hora">--:--</strong></p>
 
-            <div class="email">
-              <a href="mailto:lucasdacostaferreira2@hotmail.com" id="email-txt">lucasdacostaferreira2@hotmail.com</a>
-              <button class="btn btn--main btn--sm" id="copiar">Copiar e-mail</button>
-            </div>
-
             <div class="socials">
-              <a href="https://www.linkedin.com/in/lucasdacostaferreira/" target="_blank" rel="noopener"><b>LinkedIn</b><small>/in/lucasdacostaferreira</small><span aria-hidden="true">↗</span></a>
-              <a href="https://github.com/lucacoxta" target="_blank" rel="noopener"><b>GitHub</b><small>/lucacoxta</small><span aria-hidden="true">↗</span></a>
-              <a href="https://wa.me/5543999241260" target="_blank" rel="noopener"><b>WhatsApp</b><small>(43) 99924-1260</small><span aria-hidden="true">↗</span></a>
-              <a href="https://instagram.com/coxta.luca" target="_blank" rel="noopener"><b>Instagram</b><small>@coxta.luca</small><span aria-hidden="true">↗</span></a>
+              <a href="mailto:lucasdacostaferreira2@hotmail.com"><b>E-mail</b><small data-en="Send me an e-mail">Me mandar um e-mail</small><span aria-hidden="true">↗</span></a>
+              <button type="button" id="copiar"><b id="copiar-txt">Copiar e-mail</b><small data-en="Copy it without opening anything">Copia sem abrir nada</small><span aria-hidden="true">⧉</span></button>
+              <a href="https://www.linkedin.com/in/lucasdacostaferreira/" target="_blank" rel="noopener"><b>LinkedIn</b><small data-en="See my profile">Ver meu perfil</small><span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/lucacoxta" target="_blank" rel="noopener"><b>GitHub</b><small data-en="See my code">Ver meus códigos</small><span aria-hidden="true">↗</span></a>
+              <a href="https://wa.me/5543999241260" target="_blank" rel="noopener"><b>WhatsApp</b><small data-en="Send me a message">Mandar mensagem</small><span aria-hidden="true">↗</span></a>
+              <a href="https://instagram.com/coxta.luca" target="_blank" rel="noopener"><b>Instagram</b><small data-en="Follow me">Me seguir</small><span aria-hidden="true">↗</span></a>
             </div>
             <p class="contact__cv"><a href="assets/curriculo-lucas-costa.pdf" download="Curriculo-Lucas-Costa.pdf" data-en="Download my résumé as PDF (in Portuguese) ↓">Baixar meu currículo em PDF ↓</a></p>
           </div>
@@ -251,6 +248,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=10"></script>
+  <script src="script.js?v=12"></script>
 </body>
 </html>

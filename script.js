@@ -315,7 +315,7 @@
         </button>
       </li>`).join("");
 
-    $("#copiar").textContent = ui("copiar");
+    $("#copiar-txt").textContent = ui("copiar");
     $(".sticker--a span").textContent = matchMedia("(hover: hover)").matches ? ui("foto") : ui("fotoToque");
     rotuloTema();
     brilhoNosCards();
@@ -445,14 +445,14 @@
   // Copiar e-mail
   const copiar = $("#copiar");
   copiar.addEventListener("click", async () => {
-    const email = $("#email-txt").textContent;
+    const rotulo = $("#copiar-txt");
     try {
-      await navigator.clipboard.writeText(email);
-      copiar.textContent = ui("copiado");
+      await navigator.clipboard.writeText(EMAIL);
+      rotulo.textContent = ui("copiado");
     } catch (erro) {
-      copiar.textContent = ui("selecione");
+      window.location.href = `mailto:${EMAIL}`;
     }
-    setTimeout(() => { copiar.textContent = ui("copiar"); }, 2200);
+    setTimeout(() => { rotulo.textContent = ui("copiar"); }, 2200);
   });
 
   // Player do Spotify (só carrega quando a pessoa clica)
