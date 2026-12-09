@@ -5,17 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lucas Costa | Portfólio</title>
   <meta name="claude:search" content="Portfólio pessoal de um estudante de Engenharia de Software, com tema escuro e claro e destaques em verde-limão. Topo com nome grande e foto, sobre mim em blocos, projetos web em cards, trajetória em linha do tempo, formação com certificados em PDF e contato. Página pessoal estilo sobre mim.">
-  <meta name="description" content="Lucas Costa: estudante de Engenharia de Software na UTFPR. Sites, apps em Flutter e design. Projetos, trajetória, formação e contato.">
+  <meta name="description" content="Lucas Costa: estudante de Engenharia de Software na UTFPR. Sites, front-end e design. Projetos, trajetória, formação e contato.">
   <meta name="theme-color" content="#0c0d0c">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2">
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png?v=2">
   <link rel="icon" href="favicon.ico?v=2" sizes="any">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <meta property="og:image" content="https://lucacoxta.github.io/assets/icon-512.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lucacoxta.github.io/">
+  <meta property="og:title" content="Lucas Costa | Portfólio">
+  <meta property="og:description" content="Estudante de Engenharia de Software na UTFPR. Sites, front-end e design.">
+  <meta property="og:image" content="https://lucacoxta.github.io/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://lucacoxta.github.io/assets/og-image.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
   <script>
     // aplica o tema salvo antes de desenhar a página
     try { const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -31,17 +40,18 @@
         <span class="logo__name">Lucas Costa</span>
       </a>
       <nav class="nav" id="nav" aria-label="Menu principal">
-        <a href="#sobre">Sobre</a>
-        <a href="#projetos">Projetos</a>
-        <a href="#formacao">Formação</a>
-        <a href="#contato">Contato</a>
+        <a href="#sobre" data-en="About">Sobre</a>
+        <a href="#projetos" data-en="Projects">Projetos</a>
+        <a href="#formacao" data-en="Education">Formação</a>
+        <a href="#contato" data-en="Contact">Contato</a>
       </nav>
       <div class="top__tools">
+        <button class="icon-btn lang-btn" id="idioma" aria-label="EN · Read in English" title="Read in English">EN</button>
         <button class="icon-btn" id="tema" aria-label="Mudar para o tema claro" title="Mudar tema">
           <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
           <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
         </button>
-        <a href="#contato" class="btn btn--main btn--sm top__cta">Fale comigo</a>
+        <a href="#contato" class="btn btn--main btn--sm top__cta" data-en="Let's talk">Fale comigo</a>
         <button class="icon-btn menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
       </div>
     </div>
@@ -53,15 +63,15 @@
       <div class="wrap">
         <div class="hero__grid">
           <div class="hero__copy">
-            <p class="kicker"><i class="dot"></i> Cornélio Procópio, PR · Engenharia de Software na UTFPR</p>
+            <p class="kicker"><i class="dot"></i> <span data-en="Cornélio Procópio, Brazil · Software Engineering at UTFPR">Cornélio Procópio, PR · Engenharia de Software na UTFPR</span></p>
             <h1 class="hero__title">
-              <span class="line"><span>Oi, eu sou o</span></span>
+              <span class="line"><span data-en="Hi, I'm">Oi, eu sou o</span></span>
               <span class="line"><span class="accent">Lucas Costa.</span></span>
             </h1>
-            <p class="lead">Crio sites e aplicativos, gosto de design e de fazer coisas que as pessoas usam e lembram. Aqui você conhece um pouco de mim e do que eu construo.</p>
+            <p class="lead" data-en="I build websites and apps, I love design and making things people use and remember. Here you can get to know me and what I build.">Crio sites e aplicativos, gosto de design e de fazer coisas que as pessoas usam e lembram. Aqui você conhece um pouco de mim e do que eu construo.</p>
             <div class="hero__actions">
-              <a href="#projetos" class="btn btn--main">Ver meus projetos <span aria-hidden="true">→</span></a>
-              <a href="assets/curriculo-lucas-costa.pdf" class="btn btn--ghost" download="Curriculo-Lucas-Costa.pdf">Baixar currículo <span aria-hidden="true">↓</span></a>
+              <a href="#projetos" class="btn btn--main" data-en-html="See my projects <span aria-hidden=&quot;true&quot;>→</span>">Ver meus projetos <span aria-hidden="true">→</span></a>
+              <a href="assets/curriculo-lucas-costa.pdf" class="btn btn--ghost" download="Curriculo-Lucas-Costa.pdf" data-en-html="Download résumé (PT) <span aria-hidden=&quot;true&quot;>↓</span>">Baixar currículo <span aria-hidden="true">↓</span></a>
             </div>
           </div>
 
@@ -72,11 +82,11 @@
             </div>
             <figcaption class="sticker sticker--a"><b>@lucacoxta</b><span>passe o mouse na foto</span></figcaption>
             <button type="button" class="sticker sticker--b" id="musica" aria-expanded="false" aria-controls="player">
-              <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span> Linkin Park no fone
+              <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span> <span data-en="Linkin Park on repeat">Linkin Park no fone</span>
             </button>
             <div class="player" id="player" hidden>
               <div class="player__top">
-                <span>Tocando no meu fone</span>
+                <span data-en="Playing in my headphones">Tocando no meu fone</span>
                 <button type="button" class="player__close" id="player-fechar" aria-label="Fechar player">✕</button>
               </div>
               <div class="player__frame" data-src="https://open.spotify.com/embed/artist/6XyY86QOPPrYVGvF9ch6wz?utm_source=generator&amp;theme=0"></div>
@@ -85,17 +95,17 @@
         </div>
 
         <dl class="metrics">
-          <div><dt><span data-count="4">4</span></dt><dd>projetos no ar, com código aberto no GitHub</dd></div>
-          <div><dt><span data-count="960">960</span>h</dt><dd>de formação em TIC pelo Talento Tech-PR</dd></div>
-          <div><dt><span data-count="9.25" data-dec="2">9,25</span></dt><dd>conceito final na formação em TIC</dd></div>
-          <div><dt><span data-count="4">4</span></dt><dd>certificados, de Google, Alura, UEPG e UTFPR</dd></div>
+          <div><dt><span data-count="4">4</span></dt><dd data-en="live projects, with open source code on GitHub">projetos no ar, com código aberto no GitHub</dd></div>
+          <div><dt><span data-count="960">960</span>h</dt><dd data-en="of ICT training at Talento Tech-PR">de formação em TIC pelo Talento Tech-PR</dd></div>
+          <div><dt><span data-count="9.25" data-dec="2">9,25</span></dt><dd data-en="final grade in the ICT training">conceito final na formação em TIC</dd></div>
+          <div><dt><span data-count="4">4</span></dt><dd data-en="certificates, from Google, Alura, UEPG and UTFPR">certificados, de Google, Alura, UEPG e UTFPR</dd></div>
         </dl>
       </div>
 
       <div class="marquee" aria-hidden="true">
         <div class="marquee__track">
-          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Flutter</span><span>Dart</span><span>Node.js</span><span>Python</span><span>GitHub Actions</span><span>Figma</span><span>Photoshop</span><span>UX/UI</span><span>Scrum</span>
-          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Flutter</span><span>Dart</span><span>Node.js</span><span>Python</span><span>GitHub Actions</span><span>Figma</span><span>Photoshop</span><span>UX/UI</span><span>Scrum</span>
+          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Node.js</span><span>Python</span><span>GitHub Actions</span><span>Figma</span><span>Photoshop</span><span>UX/UI</span><span>Scrum</span>
+          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Node.js</span><span>Python</span><span>GitHub Actions</span><span>Figma</span><span>Photoshop</span><span>UX/UI</span><span>Scrum</span>
         </div>
       </div>
     </section>
@@ -104,28 +114,28 @@
     <section id="sobre" class="sec about">
       <div class="wrap about__grid">
         <div class="about__intro rv">
-          <p class="eyebrow">01 / Sobre</p>
-          <h2 class="about__title">Código.<br>Design.<br><span class="accent">Música.</span></h2>
+          <p class="eyebrow" data-en="01 / About">01 / Sobre</p>
+          <h2 class="about__title" data-en-html="Code.<br>Design.<br><span class=&quot;accent&quot;>Music.</span>">Código.<br>Design.<br><span class="accent">Música.</span></h2>
           <figure class="about__photo">
             <img src="assets/lucas-pb.jpg" alt="Lucas Costa em foto preto e branco" loading="lazy" width="600" height="800">
-            <figcaption>Lucas da Costa Ferreira · Engenharia de Software</figcaption>
+            <figcaption data-en="Lucas da Costa Ferreira · Software Engineering">Lucas da Costa Ferreira · Engenharia de Software</figcaption>
           </figure>
         </div>
 
         <div class="about__copy">
           <div class="about__text rv">
-            <p>Sou estudante de <b>Engenharia de Software na UTFPR</b>, em Cornélio Procópio. Crio sites e aplicativos e gosto de juntar código e design para fazer coisas que as pessoas usam e lembram.</p>
-            <p>Em 2022, no mesmo ano em que entrei na faculdade, trabalhei como recenseador do IBGE e aprendi a conversar com todo tipo de gente. Em 2024 fiz as 960 horas da formação em TIC do Talento Tech-PR, e foi ali que os projetos começaram a sair do papel.</p>
-            <p>Hoje trabalho como assistente administrativo na Secretaria de Educação do Paraná. Até maio de 2026 fui diretor de marketing da Atlética Fúria XV de Março, onde também criei o site da atlética. E tudo isso com rock no fone, Linkin Park no topo da lista.</p>
+            <p data-en-html="I'm a <b>Software Engineering student at UTFPR</b>, in Cornélio Procópio, Brazil. I build websites and apps, and I love combining code and design to make things people use and remember.">Sou estudante de <b>Engenharia de Software na UTFPR</b>, em Cornélio Procópio. Crio sites e aplicativos e gosto de juntar código e design para fazer coisas que as pessoas usam e lembram.</p>
+            <p data-en-html="In 2022, the same year I started college, I worked as a census agent for IBGE and learned to talk with all kinds of people. In 2024 I completed the 960-hour ICT training at Talento Tech-PR, and that's when my projects really started.">Em 2022, no mesmo ano em que entrei na faculdade, trabalhei como recenseador do IBGE e aprendi a conversar com todo tipo de gente. Em 2024 fiz as 960 horas da formação em TIC do Talento Tech-PR, e foi ali que os projetos começaram a sair do papel.</p>
+            <p data-en-html="Today I work as an administrative assistant at the Paraná State Department of Education. Until May 2026 I was the marketing director of the Fúria XV de Março student association, where I also built its website. All of it with rock in my headphones, Linkin Park at the top of the list.">Hoje trabalho como assistente administrativo na Secretaria de Educação do Paraná. Até maio de 2026 fui diretor de marketing da Atlética Fúria XV de Março, onde também criei o site da atlética. E tudo isso com rock no fone, Linkin Park no topo da lista.</p>
           </div>
 
           <div class="about__block rv">
-            <p class="about__label">Trajetória</p>
+            <p class="about__label" data-en="Journey">Trajetória</p>
             <ol class="journey" id="journey"></ol>
           </div>
 
           <div class="about__block rv">
-            <p class="about__label">Competências</p>
+            <p class="about__label" data-en="Skills">Competências</p>
             <div class="skills" id="skills"></div>
             <button type="button" class="skills__more" id="skills-mais" aria-expanded="false">Ver todas as competências <span aria-hidden="true">+</span></button>
           </div>
@@ -139,12 +149,16 @@
       <div class="wrap">
         <header class="head head--split rv">
           <div>
-            <p class="eyebrow">02 / Projetos</p>
-            <h2>Coisas que eu construí.</h2>
+            <p class="eyebrow" data-en="02 / Projects">02 / Projetos</p>
+            <h2 data-en="Things I've built.">Coisas que eu construí.</h2>
           </div>
-          <p>Projetos da faculdade, de cursos e feitos por conta própria. Todos estão no ar e com o código aberto.</p>
+          <p data-en="College, course and personal projects. All of them are live and open source.">Projetos da faculdade, de cursos e feitos por conta própria. Todos estão no ar e com o código aberto.</p>
         </header>
         <div class="projects" id="cases"></div>
+        <div class="more rv">
+          <p class="about__label" data-en="More projects">Outros projetos</p>
+          <ul class="more__list" id="outros"></ul>
+        </div>
       </div>
     </section>
 
@@ -152,16 +166,16 @@
     <section id="formacao" class="sec sec--alt">
       <div class="wrap study">
         <div class="study__intro rv">
-          <p class="eyebrow">03 / Formação</p>
-          <h2 class="study__title">Sempre<br><span class="accent">aprendendo.</span></h2>
-          <p class="study__lead">A graduação, a formação técnica e os cursos que fiz pelo caminho.</p>
+          <p class="eyebrow" data-en="03 / Education">03 / Formação</p>
+          <h2 class="study__title" data-en-html="Always<br><span class=&quot;accent&quot;>learning.</span>">Sempre<br><span class="accent">aprendendo.</span></h2>
+          <p class="study__lead" data-en="My degree, my technical training and the courses I took along the way.">A graduação, a formação técnica e os cursos que fiz pelo caminho.</p>
           <div class="degrees" id="edu"></div>
         </div>
 
         <div class="study__certs rv">
           <div class="study__head">
-            <p class="about__label">Certificados</p>
-            <span class="study__hint">Clique para ver o certificado</span>
+            <p class="about__label" data-en="Certificates">Certificados</p>
+            <span class="study__hint" data-en="Click to view the certificate">Clique para ver o certificado</span>
           </div>
           <ol class="cert-list" id="certs"></ol>
         </div>
@@ -173,14 +187,14 @@
     <section id="contato" class="sec sec--contact">
       <div class="wrap">
         <div class="contact rv">
-          <p class="eyebrow">04 / Contato</p>
-          <h2 class="contact__title">Vamos <span class="accent">conversar?</span></h2>
-          <p class="contact__lead">Quer trocar uma ideia sobre projetos, tecnologia, design ou só dizer oi? Fique à vontade para me mandar uma mensagem.</p>
+          <p class="eyebrow" data-en="04 / Contact">04 / Contato</p>
+          <h2 class="contact__title" data-en-html="Let's <span class=&quot;accent&quot;>talk.</span>">Vamos <span class="accent">conversar?</span></h2>
+          <p class="contact__lead" data-en="Want to chat about projects, technology, design or just say hi? Feel free to send me a message.">Quer trocar uma ideia sobre projetos, tecnologia, design ou só dizer oi? Fique à vontade para me mandar uma mensagem.</p>
           <div class="email">
             <a href="mailto:lucasdacostaferreira2@hotmail.com" id="email-txt">lucasdacostaferreira2@hotmail.com</a>
             <button class="btn btn--main btn--sm" id="copiar">Copiar e-mail</button>
           </div>
-          <p class="contact__cv"><a href="assets/curriculo-lucas-costa.pdf" download="Curriculo-Lucas-Costa.pdf">Baixar meu currículo em PDF ↓</a></p>
+          <p class="contact__cv"><a href="assets/curriculo-lucas-costa.pdf" download="Curriculo-Lucas-Costa.pdf" data-en="Download my résumé as PDF (in Portuguese) ↓">Baixar meu currículo em PDF ↓</a></p>
           <div class="socials">
             <a href="https://www.linkedin.com/in/lucasdacostaferreira/" target="_blank" rel="noopener"><b>LinkedIn</b><small>/in/lucasdacostaferreira</small><span aria-hidden="true">↗</span></a>
             <a href="https://github.com/lucacoxta" target="_blank" rel="noopener"><b>GitHub</b><small>/lucacoxta</small><span aria-hidden="true">↗</span></a>
@@ -197,7 +211,7 @@
     <div class="viewer__top">
       <div><strong id="v-title"></strong><span class="mono" id="v-info"></span></div>
       <div class="viewer__tools">
-        <a class="btn btn--ghost btn--sm" id="v-pdf" href="#" target="_blank" rel="noopener">Abrir PDF ↗</a>
+        <a class="btn btn--ghost btn--sm" id="v-pdf" href="#" target="_blank" rel="noopener" data-en="Open PDF ↗">Abrir PDF ↗</a>
         <button class="icon-btn" id="v-close" aria-label="Fechar">✕</button>
       </div>
     </div>
@@ -211,11 +225,11 @@
 
   <footer class="foot">
     <div class="wrap foot__in">
-      <span class="foot__me"><img src="assets/logo-pixel.png?v=2" alt="" width="36" height="36"> © <span id="ano"></span> Lucas Costa · feito à mão com HTML, CSS e JavaScript, com Linkin Park no fone</span>
-      <a href="#inicio">Voltar ao topo ↑</a>
+      <span class="foot__me"><img src="assets/logo-pixel.png?v=2" alt="" width="36" height="36"> © <span id="ano"></span> <span data-en="Lucas Costa · handmade with HTML, CSS and JavaScript, with Linkin Park in my headphones">Lucas Costa · feito à mão com HTML, CSS e JavaScript, com Linkin Park no fone</span></span>
+      <a href="#inicio" data-en="Back to top ↑">Voltar ao topo ↑</a>
     </div>
   </footer>
 
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>

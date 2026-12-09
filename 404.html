@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página não encontrada | Lucas Costa</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css?v=11">
+  <script>
+    try { const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <style>
+    .lost { min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 40px 24px; position: relative; overflow: hidden; }
+    .lost::before { content: ""; position: absolute; top: -200px; left: 50%; width: 800px; height: 800px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle, var(--accent-soft), transparent 62%); pointer-events: none; }
+    .lost > div { position: relative; max-width: 560px; }
+    .lost__avatar { width: 150px; height: 150px; margin: 0 auto 28px; border-radius: 28px; image-rendering: pixelated; box-shadow: 10px 10px 0 0 var(--accent); animation: bob 2.6s ease-in-out infinite; }
+    .lost__code { font: 800 clamp(5rem, 18vw, 9rem)/.9 var(--display); letter-spacing: -.05em; color: var(--accent); }
+    .lost h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 14px 0 12px; }
+    .lost p { margin-bottom: 30px; }
+    .lost .hero__actions { justify-content: center; animation: none; }
+    @keyframes bob { 50% { transform: translateY(-10px) rotate(-3deg); } }
+    @media (prefers-reduced-motion: reduce) { .lost__avatar { animation: none; } }
+  </style>
+</head>
+<body>
+  <main class="lost">
+    <div>
+      <img class="lost__avatar" src="/assets/logo-pixel.png?v=2" alt="Avatar em pixel art do Lucas" width="150" height="150">
+      <p class="lost__code">404</p>
+      <h1>Essa página saiu do mapa.</h1>
+      <p>O endereço que você abriu não existe ou mudou de lugar. <span lang="en">This page doesn't exist.</span></p>
+      <div class="hero__actions">
+        <a class="btn btn--main" href="/">Voltar ao início</a>
+        <a class="btn btn--ghost" href="/#projetos">Ver meus projetos</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
