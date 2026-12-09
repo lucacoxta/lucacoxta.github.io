@@ -143,7 +143,7 @@
   // Projetos: o primeiro em destaque, os outros em cards
   $("#cases").innerHTML = projetos.map((p, n) => `
     <article class="project${n === 0 ? " project--featured" : ""} rv">
-      <a class="project__shot" href="${p.site}" target="_blank" rel="noopener" aria-label="Abrir ${p.nome} ao vivo">
+      <a class="project__shot" href="${p.site}" target="_blank" rel="noopener" aria-label="Visitar o site ${p.nome}">
         <span class="project__url"><i></i><i></i><i></i>${p.url}</span>
         <img src="${p.img}" alt="Tela do projeto ${p.nome}" loading="lazy">
       </a>
@@ -165,8 +165,8 @@
         </details>
         <div class="chips">${chips(p.stack)}</div>
         <div class="project__links">
-          <a class="btn btn--main btn--sm" href="${p.site}" target="_blank" rel="noopener">Ver ao vivo ${seta}</a>
-          <a class="btn btn--ghost btn--sm" href="${p.codigo}" target="_blank" rel="noopener">Código</a>
+          <a class="btn btn--main btn--sm" href="${p.site}" target="_blank" rel="noopener">Visitar site ${seta}</a>
+          <a class="btn btn--ghost btn--sm" href="${p.codigo}" target="_blank" rel="noopener">Ver código</a>
         </div>
       </div>
     </article>`).join("");
