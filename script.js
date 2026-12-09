@@ -118,10 +118,10 @@
 
   // Projetos menores, mostrados em lista
   const outros = [
-    { nome: "Fúria E-Sports Lookbook", info: { pt: "Lookbook do uniforme da equipe de e-sports", en: "Lookbook for the e-sports team jersey" }, stack: "HTML · CSS · JavaScript", codigo: "https://github.com/lucacoxta/furia-esports-lookbook" },
-    { nome: "Portal do Rock", info: { pt: "Página com as maiores bandas de rock", en: "A page about the greatest rock bands" }, stack: "HTML · CSS", codigo: "https://github.com/lucacoxta/portal-do-rock" },
-    { nome: "Porsche 911", info: { pt: "Página sobre a história do Porsche 911", en: "A page about the Porsche 911's history" }, stack: "HTML · CSS", codigo: "https://github.com/lucacoxta/porsche-911" },
-    { nome: { pt: "Exemplos interativos", en: "Interactive examples" }, info: { pt: "Média, formulário e lista dinâmica em JavaScript", en: "Average calculator, form and dynamic list in JavaScript" }, stack: "HTML · CSS · JavaScript", codigo: "https://github.com/lucacoxta/exemplos-interativos-js" },
+    { nome: "Porsche 911", info: { pt: "Página de fã com linha do tempo interativa das gerações", en: "Fan page with an interactive timeline of every generation" }, stack: "HTML · CSS · JavaScript", site: "https://lucacoxta.github.io/porsche-911/", codigo: "https://github.com/lucacoxta/porsche-911" },
+    { nome: "Portal do Rock", info: { pt: "Cards das lendas do rock com busca e filtro por década", en: "Rock legends cards with search and decade filter" }, stack: "HTML · CSS · JavaScript", site: "https://lucacoxta.github.io/portal-do-rock/", codigo: "https://github.com/lucacoxta/portal-do-rock" },
+    { nome: { pt: "Laboratório JS", en: "JS Lab" }, info: { pt: "Média escolar, formulário que gera TXT e lista dinâmica", en: "Grade calculator, form to TXT file and dynamic list" }, stack: "HTML · CSS · JavaScript", site: "https://lucacoxta.github.io/exemplos-interativos-js/", codigo: "https://github.com/lucacoxta/exemplos-interativos-js" },
+    { nome: "Fúria E-Sports Lookbook", info: { pt: "Lookbook de lançamento do uniforme da equipe de e-sports", en: "Launch lookbook for the e-sports team jersey" }, stack: "HTML · CSS · JavaScript", site: "https://lucacoxta.github.io/furia-esports-lookbook/", codigo: "https://github.com/lucacoxta/furia-esports-lookbook" },
     { nome: { pt: "App Planetas", en: "Planets App" }, info: { pt: "App com cadastro, edição e exclusão de dados", en: "An app to create, edit and delete records" }, stack: "Flutter · SQLite", codigo: "https://github.com/lucacoxta/app-planetas" }
   ];
 
@@ -267,13 +267,14 @@
     }).join("");
 
     $("#outros").innerHTML = outros.map((o) => `
-      <li>
-        <a class="more-row" href="${o.codigo}" target="_blank" rel="noopener">
-          <strong>${t(o.nome)}</strong>
-          <span>${t(o.info)}</span>
-          <small>${o.stack}</small>
-          <i aria-hidden="true">↗</i>
-        </a>
+      <li class="more-row">
+        <strong>${o.site ? `<a href="${o.site}" target="_blank" rel="noopener">${t(o.nome)}</a>` : t(o.nome)}</strong>
+        <span>${t(o.info)}</span>
+        <small>${o.stack}</small>
+        <span class="more-row__links">
+          ${o.site ? `<a href="${o.site}" target="_blank" rel="noopener">${ui("visitar")} ↗</a>` : ""}
+          <a href="${o.codigo}" target="_blank" rel="noopener">${ui("codigo")}</a>
+        </span>
       </li>`).join("");
 
     $("#journey").innerHTML = trajetoria.map((j) => `
