@@ -340,7 +340,6 @@
     try { localStorage.setItem("idioma", lang); } catch (e) {}
     traduzirPagina();
     render();
-    marcarHora();
     if (chatIniciado) iniciarChat();
   });
 
@@ -605,12 +604,7 @@
     if (es.some((x) => x.isIntersecting) && !chatIniciado) { chatIniciado = true; iniciarChat(); obs.disconnect(); }
   }, { threshold: 0.35 }).observe($(".chat"));
 
-  // Relógio de Cornélio Procópio
-  const hora = $("#hora");
-  const marcarHora = () => {
-    hora.textContent = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" }).format(new Date());
-  };
-  marcarHora(); setInterval(marcarHora, 30000);
+
 
   // Primeira montagem
   traduzirPagina();

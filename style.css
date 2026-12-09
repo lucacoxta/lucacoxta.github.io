@@ -505,3 +505,16 @@ p { color: var(--soft); }
   .more-row { grid-template-columns: 1fr; gap: 4px; padding: 16px 4px; }
   .more-row__links { margin-top: 6px; }
 }
+
+/* Ícones dos atalhos de contato */
+.socials a, .socials button { grid-template-columns: 40px 1fr; column-gap: 12px; align-items: center; }
+.socials .ico { grid-row: span 2; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; transition: transform .25s var(--ease); }
+.socials a:hover .ico, .socials button:hover .ico { transform: rotate(-8deg) scale(1.08); }
+.ico svg { width: 20px; height: 20px; fill: #fff; }
+.ico svg.line { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.ico--mail, .ico--copy { background: var(--accent); color: var(--accent-ink); }
+.ico--linkedin { background: #0a66c2; }
+.ico--github { background: var(--text); }
+.ico--github svg { fill: var(--bg); }
+.ico--whatsapp { background: #25d366; }
+.ico--instagram { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
