@@ -58,8 +58,7 @@
       },
       stack: ["JavaScript", "HTML", "CSS", "Node.js", "GitHub Actions"],
       site: "https://lucacoxta.github.io/campus-connect/",
-      codigo: "https://github.com/lucacoxta/campus-connect",
-      estudo: "estudo-de-caso/campus-connect.html"
+      codigo: "https://github.com/lucacoxta/campus-connect"
     },
     {
       nome: "Atlética Fúria XV de Março",
@@ -181,7 +180,7 @@
       copiar: "Copiar e-mail", copiado: "Copiado ✓", selecione: "Selecione e copie",
       foto: "passe o mouse na foto", fotoToque: "toque na foto",
       temaClaro: "Mudar para o tema claro", temaEscuro: "Mudar para o tema escuro",
-      abrirMenu: "Abrir menu", fecharMenu: "Fechar menu", idioma: "Read in English", estudo: "Estudo de caso"
+      abrirMenu: "Abrir menu", fecharMenu: "Fechar menu", idioma: "Read in English"
     },
     en: {
       como: "How I built it", ideia: "The idea", fiz: "What I did", detalhes: "Details",
@@ -190,7 +189,7 @@
       copiar: "Copy e-mail", copiado: "Copied ✓", selecione: "Select and copy",
       foto: "hover over the photo", fotoToque: "tap the photo",
       temaClaro: "Switch to light theme", temaEscuro: "Switch to dark theme",
-      abrirMenu: "Open menu", fecharMenu: "Close menu", idioma: "Ler em português", estudo: "Case study"
+      abrirMenu: "Open menu", fecharMenu: "Close menu", idioma: "Ler em português"
     }
   };
 
@@ -265,7 +264,6 @@
           <div class="project__links">
             <a class="btn btn--main btn--sm" href="${p.site}" target="_blank" rel="noopener">${ui("visitar")} ${seta}</a>
             <a class="btn btn--ghost btn--sm" href="${p.codigo}" target="_blank" rel="noopener">${ui("codigo")}</a>
-            ${p.estudo ? `<a class="btn btn--ghost btn--sm" href="${p.estudo}">${ui("estudo")} →</a>` : ""}
           </div>
         </div>
       </article>`;
@@ -466,7 +464,6 @@
       moldura.innerHTML = `<iframe src="${moldura.dataset.src}" title="Linkin Park no Spotify" width="100%" height="352" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
     }
     player.hidden = !abrir;
-    raiz.classList.toggle("headbang", abrir); // o avatar balança a cabeça enquanto o player está aberto
     botaoMusica.setAttribute("aria-expanded", abrir);
     botaoMusica.classList.toggle("is-on", abrir);
   };
@@ -614,85 +611,6 @@
     hora.textContent = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" }).format(new Date());
   };
   marcarHora(); setInterval(marcarHora, 30000);
-
-
-  // =========================================================
-  //  AVATAR ANIMADO
-  // =========================================================
-  const semMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const FRAME = "assets/avatar-0.png", PISCA = "assets/avatar-piscando.png";
-  new Image().src = PISCA; // pré-carrega o quadro de olhos fechados
-  const piscar = () => {
-    document.querySelectorAll(".js-avatar").forEach((im) => { im.src = PISCA; });
-    setTimeout(() => document.querySelectorAll(".js-avatar").forEach((im) => { im.src = FRAME; }), 140);
-  };
-  if (!semMovimento) {
-    const agendar = () => setTimeout(() => { piscar(); if (Math.random() < .3) setTimeout(piscar, 260); agendar(); }, 2600 + Math.random() * 3200);
-    agendar();
-    // aceno de boas-vindas
-    const avatar = $(".avatar");
-    const acenar = () => { avatar.classList.remove("is-waving"); void avatar.offsetWidth; avatar.classList.add("is-waving"); };
-    setTimeout(acenar, 900);
-    $(".logo").addEventListener("mouseenter", acenar);
-  }
-
-  // =========================================================
-  //  BUSCA RÁPIDA (Ctrl + K)
-  // =========================================================
-  const cmdk = $("#cmdk"), cmdkInput = $("#cmdk-input"), cmdkList = $("#cmdk-list");
-  let cmdkItens = [], cmdkSel = 0;
-  const irPara = (id) => () => document.getElementById(id).scrollIntoView({ behavior: semMovimento ? "auto" : "smooth" });
-  const abrirUrl = (url) => () => window.open(url, "_blank", "noopener");
-  const comandos = () => {
-    const pt = lang === "pt";
-    const G = { secoes: pt ? "Seções" : "Sections", proj: pt ? "Projetos" : "Projects", acoes: pt ? "Ações" : "Actions", links: "Links" };
-    return [
-      { g: G.secoes, i: "👤", t: pt ? "Sobre mim" : "About me", run: irPara("sobre") },
-      { g: G.secoes, i: "🗂", t: pt ? "Projetos" : "Projects", run: irPara("projetos") },
-      { g: G.secoes, i: "🎓", t: pt ? "Formação e certificados" : "Education and certificates", run: irPara("formacao") },
-      { g: G.secoes, i: "💬", t: pt ? "Contato" : "Contact", run: irPara("contato") },
-      ...projetos.map((p) => ({ g: G.proj, i: "↗", t: lang === "en" && p.nomeEn ? p.nomeEn : p.nome, d: t(p.tipo), run: abrirUrl(p.site) })),
-      { g: G.proj, i: "📖", t: pt ? "Estudo de caso: Campus Connect" : "Case study: Campus Connect", run: () => { location.href = "estudo-de-caso/campus-connect.html"; } },
-      ...outros.map((o) => ({ g: G.proj, i: "↗", t: t(o.nome), d: o.stack, run: abrirUrl(o.site) })),
-      { g: G.acoes, i: "✉", t: pt ? "Copiar meu e-mail" : "Copy my e-mail", run: () => { navigator.clipboard?.writeText(EMAIL); } },
-      { g: G.acoes, i: "📄", t: pt ? "Baixar currículo (PDF)" : "Download résumé (PDF, Portuguese)", run: abrirUrl("assets/curriculo-lucas-costa.pdf") },
-      { g: G.acoes, i: "◐", t: pt ? "Mudar tema claro/escuro" : "Toggle light/dark theme", run: () => botaoTema.click() },
-      { g: G.acoes, i: "🌐", t: pt ? "Read in English" : "Ler em português", run: () => $("#idioma").click() },
-      { g: G.acoes, i: "♪", t: pt ? "Tocar Linkin Park" : "Play Linkin Park", run: () => { irPara("inicio")(); abrirPlayer(true); } },
-      { g: G.links, i: "in", t: "LinkedIn", run: abrirUrl("https://www.linkedin.com/in/lucasdacostaferreira/") },
-      { g: G.links, i: "⌥", t: "GitHub", run: abrirUrl("https://github.com/lucacoxta") },
-      { g: G.links, i: "☏", t: "WhatsApp", run: abrirUrl(`https://wa.me/${WHATS}`) },
-      { g: G.links, i: "◎", t: "Instagram", run: abrirUrl("https://instagram.com/coxta.luca") }
-    ];
-  };
-  const desenharCmdk = () => {
-    const termo = cmdkInput.value.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
-    cmdkItens = comandos().filter((c) => `${c.t} ${c.d || ""} ${c.g}`.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().includes(termo));
-    cmdkSel = Math.min(cmdkSel, Math.max(cmdkItens.length - 1, 0));
-    if (!cmdkItens.length) { cmdkList.innerHTML = `<li class="cmdk__empty">${lang === "pt" ? "Nada encontrado." : "Nothing found."}</li>`; return; }
-    let grupo = "";
-    cmdkList.innerHTML = cmdkItens.map((c, n) => {
-      const cab = c.g !== grupo ? `<li class="cmdk__group" role="presentation">${(grupo = c.g)}</li>` : "";
-      return `${cab}<li class="cmdk__item" role="option" id="cmd-${n}" data-n="${n}" aria-selected="${n === cmdkSel}"><i aria-hidden="true">${c.i}</i><span>${c.t}</span>${c.d ? `<small>${c.d}</small>` : ""}</li>`;
-    }).join("");
-    cmdkInput.setAttribute("aria-activedescendant", `cmd-${cmdkSel}`);
-    document.getElementById(`cmd-${cmdkSel}`)?.scrollIntoView({ block: "nearest" });
-  };
-  const abrirCmdk = () => { if (cmdk.open) return; cmdkInput.value = ""; cmdkSel = 0; desenharCmdk(); cmdk.showModal(); cmdkInput.focus(); };
-  const executar = (n) => { const c = cmdkItens[n]; if (!c) return; cmdk.close(); c.run(); };
-  $("#abrir-cmdk").addEventListener("click", abrirCmdk);
-  document.addEventListener("keydown", (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); cmdk.open ? cmdk.close() : abrirCmdk(); }
-  });
-  cmdkInput.addEventListener("input", () => { cmdkSel = 0; desenharCmdk(); });
-  cmdkInput.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowDown") { e.preventDefault(); cmdkSel = (cmdkSel + 1) % cmdkItens.length; desenharCmdk(); }
-    if (e.key === "ArrowUp") { e.preventDefault(); cmdkSel = (cmdkSel - 1 + cmdkItens.length) % cmdkItens.length; desenharCmdk(); }
-    if (e.key === "Enter") { e.preventDefault(); executar(cmdkSel); }
-  });
-  cmdkList.addEventListener("mousemove", (e) => { const li = e.target.closest(".cmdk__item"); if (li && +li.dataset.n !== cmdkSel) { cmdkSel = +li.dataset.n; desenharCmdk(); } });
-  cmdkList.addEventListener("click", (e) => { const li = e.target.closest(".cmdk__item"); if (li) executar(+li.dataset.n); });
-  cmdk.addEventListener("click", (e) => { if (e.target === cmdk) cmdk.close(); });
 
   // Primeira montagem
   traduzirPagina();

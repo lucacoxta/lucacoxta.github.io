@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=12">
   <script>
     // aplica o tema salvo antes de desenhar a página
     try { const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -36,7 +36,7 @@
   <header class="top">
     <div class="wrap top__in">
       <a href="#inicio" class="logo" aria-label="Lucas Costa, início">
-        <span class="avatar"><img class="logo__mark js-avatar" src="assets/avatar-0.png" alt="" width="40" height="40"><img class="avatar__hand" src="assets/mao-pixel.png" alt="" width="42" height="48"></span>
+        <img class="logo__mark" src="assets/logo-pixel.png?v=2" alt="" width="40" height="40">
         <span class="logo__name">Lucas Costa</span>
       </a>
       <nav class="nav" id="nav" aria-label="Menu principal">
@@ -46,9 +46,6 @@
         <a href="#contato" data-en="Contact">Contato</a>
       </nav>
       <div class="top__tools">
-        <button class="icon-btn cmdk-btn" id="abrir-cmdk" aria-label="Ctrl K · Abrir busca rápida" data-en-label="Ctrl K · Open quick search" title="Ctrl + K">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><kbd>Ctrl K</kbd>
-        </button>
         <button class="icon-btn lang-btn" id="idioma" aria-label="EN · Read in English" title="Read in English">EN</button>
         <button class="icon-btn" id="tema" aria-label="Mudar para o tema claro" title="Mudar tema">
           <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
@@ -81,7 +78,7 @@
           <figure class="hero__photo">
             <div class="photo-card">
               <img src="assets/foto.jpg" alt="Foto de Lucas Costa" width="600" height="600">
-              <img class="photo-card__pixel js-avatar" src="assets/avatar-0.png" alt="" aria-hidden="true" width="160" height="160">
+              <img class="photo-card__pixel" src="assets/logo-pixel.png?v=2" alt="" aria-hidden="true" width="160" height="160">
             </div>
             <figcaption class="sticker sticker--a"><b>@lucacoxta</b><span>passe o mouse na foto</span></figcaption>
             <button type="button" class="sticker sticker--b" id="musica" aria-expanded="false" aria-controls="player">
@@ -247,23 +244,13 @@
     <div class="viewer__pages" id="v-pages"></div>
   </dialog>
 
-  <dialog class="cmdk" id="cmdk" aria-label="Busca rápida" data-en-label="Quick search">
-    <div class="cmdk__search">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-      <input id="cmdk-input" type="text" autocomplete="off" spellcheck="false" placeholder="O que você procura? Seções, projetos, ações..." data-en-ph="What are you looking for? Sections, projects, actions..." role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list">
-      <kbd>Esc</kbd>
-    </div>
-    <ul class="cmdk__list" id="cmdk-list" role="listbox"></ul>
-    <div class="cmdk__foot"><span><kbd>↑</kbd><kbd>↓</kbd> <span data-en="navigate">navegar</span></span><span><kbd>Enter</kbd> <span data-en="open">abrir</span></span><span><kbd>Ctrl</kbd><kbd>K</kbd> <span data-en="anywhere on the site">em qualquer lugar do site</span></span></div>
-  </dialog>
-
   <footer class="foot">
     <div class="wrap foot__in">
-      <span class="foot__me"><img class="js-avatar" src="assets/avatar-0.png" alt="" width="36" height="36"> © <span id="ano"></span> <span data-en="Lucas Costa · handmade with HTML, CSS and JavaScript, with Linkin Park in my headphones">Lucas Costa · feito à mão com HTML, CSS e JavaScript, com Linkin Park no fone</span></span>
+      <span class="foot__me"><img src="assets/logo-pixel.png?v=2" alt="" width="36" height="36"> © <span id="ano"></span> <span data-en="Lucas Costa · handmade with HTML, CSS and JavaScript, with Linkin Park in my headphones">Lucas Costa · feito à mão com HTML, CSS e JavaScript, com Linkin Park no fone</span></span>
       <a href="#inicio" data-en="Back to top ↑">Voltar ao topo ↑</a>
     </div>
   </footer>
 
-  <script src="script.js?v=11"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>
