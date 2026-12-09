@@ -60,19 +60,19 @@
 
   const experiencias = [
     {
-      cargo: "Diretor de Marketing", org: "Atlética Fúria XV de Março · UTFPR-CP", periodo: "2025 – atual",
-      itens: [
-        "Lidero o planejamento e a execução das campanhas de marketing digital da atlética.",
-        "Faço a gestão das redes sociais e coordeno a criação de peças com Photoshop e Canva.",
-        "Desenvolvi o site institucional da atlética, do design à publicação.",
-        "Promovido de Assessor de Marketing, cargo que ocupei em 2025."
-      ]
-    },
-    {
       cargo: "Assistente Administrativo", org: "Secretaria de Estado da Educação do Paraná", periodo: "2025 – atual",
       itens: [
         "Organizo e controlo documentos e informações com foco em precisão.",
         "Elaboro relatórios e dou suporte aos processos administrativos."
+      ]
+    },
+    {
+      cargo: "Diretor de Marketing", org: "Atlética Fúria XV de Março · UTFPR-CP", periodo: "2025 – mai 2026",
+      itens: [
+        "Liderei o planejamento e a execução das campanhas de marketing digital da atlética.",
+        "Fiz a gestão das redes sociais e coordenei a criação de peças com Photoshop e Canva.",
+        "Desenvolvi o site institucional da atlética, do design à publicação.",
+        "Promovido de Assessor de Marketing, cargo que ocupei em 2025."
       ]
     },
     {
