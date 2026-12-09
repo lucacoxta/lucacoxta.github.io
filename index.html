@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
   <script>
     // aplica o tema salvo antes de desenhar a página
     try { const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -65,7 +65,16 @@
               <img src="assets/foto.jpg" alt="Foto de Lucas Costa" width="600" height="600">
             </div>
             <figcaption class="sticker sticker--a"><b>@lucacoxta</b><span>no GitHub</span></figcaption>
-            <figcaption class="sticker sticker--b"><span aria-hidden="true">♪</span> Linkin Park no fone</figcaption>
+            <button type="button" class="sticker sticker--b" id="musica" aria-expanded="false" aria-controls="player">
+              <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span> Linkin Park no fone
+            </button>
+            <div class="player" id="player" hidden>
+              <div class="player__top">
+                <span>Tocando no meu fone</span>
+                <button type="button" class="player__close" id="player-fechar" aria-label="Fechar player">✕</button>
+              </div>
+              <div class="player__frame" data-src="https://open.spotify.com/embed/artist/6XyY86QOPPrYVGvF9ch6wz?utm_source=generator&amp;theme=0"></div>
+            </div>
           </figure>
         </div>
 
@@ -199,6 +208,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>

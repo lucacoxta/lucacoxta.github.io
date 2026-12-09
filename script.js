@@ -263,6 +263,22 @@
     rotuloTema();
   });
 
+  // Player do Spotify (só carrega quando a pessoa clica)
+  const botaoMusica = $("#musica");
+  const player = $("#player");
+  const moldura = player.querySelector(".player__frame");
+  const abrirPlayer = (abrir) => {
+    if (abrir && !moldura.firstChild) {
+      moldura.innerHTML = `<iframe src="${moldura.dataset.src}" title="Linkin Park no Spotify" width="100%" height="352" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
+    }
+    player.hidden = !abrir;
+    botaoMusica.setAttribute("aria-expanded", abrir);
+    botaoMusica.classList.toggle("is-on", abrir);
+  };
+  botaoMusica.addEventListener("click", () => abrirPlayer(player.hidden));
+  $("#player-fechar").addEventListener("click", () => { abrirPlayer(false); botaoMusica.focus(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !player.hidden) abrirPlayer(false); });
+
   // Menu no celular
   const topo = $(".top");
   const menu = $(".menu");
