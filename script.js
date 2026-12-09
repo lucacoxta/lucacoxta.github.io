@@ -178,8 +178,8 @@
       <div><strong>${titulo}</strong><span>${info}</span></div>
     </li>`).join("");
 
-  $("#skills").innerHTML = stack.map(([grupo, itens]) => `
-    <div class="skills__row"><span class="skills__name">${grupo}</span><div class="tags">${itens.map((t) => `<span class="tag">${t}</span>`).join("")}</div></div>`).join("");
+  $("#skills").innerHTML = stack.map(([grupo, itens], n) => `
+    <div class="skills__row${n > 2 ? " skills__row--extra" : ""}"><span class="skills__name">${grupo}</span><div class="tags">${itens.map((t) => `<span class="tag">${t}</span>`).join("")}</div></div>`).join("");
 
   // Formação
   $("#edu").innerHTML = formacao.map(([periodo, curso, inst, tags]) => `
@@ -218,6 +218,37 @@
     $("#certs").addEventListener("pointermove", (e) => {
       previa.style.transform = `translate(${e.clientX + 24}px, ${e.clientY - 90}px)`;
     });
+  }
+
+  // Mostrar todas as competências
+  const maisSkills = $("#skills-mais");
+  maisSkills.addEventListener("click", () => {
+    const aberto = $("#skills").classList.toggle("is-open");
+    maisSkills.setAttribute("aria-expanded", aberto);
+    maisSkills.innerHTML = aberto ? 'Mostrar menos <span aria-hidden="true">−</span>' : 'Ver todas as competências <span aria-hidden="true">+</span>';
+  });
+
+  // Foto vira pixel art (no celular, ao tocar)
+  const cartaoFoto = $(".photo-card");
+  if (!matchMedia("(hover: hover)").matches) $(".sticker--a span").textContent = "toque na foto";
+  cartaoFoto.addEventListener("click", () => cartaoFoto.classList.toggle("is-pixel"));
+
+  // Números do topo contando
+  const contar = (el) => {
+    const fim = parseFloat(el.dataset.count), casas = Number(el.dataset.dec || 0);
+    const t0 = performance.now(), dur = 1500;
+    const passo = (t) => {
+      const p = Math.min((t - t0) / dur, 1), v = fim * (1 - Math.pow(1 - p, 3));
+      el.textContent = v.toFixed(casas).replace(".", ",");
+      if (p < 1) requestAnimationFrame(passo);
+    };
+    requestAnimationFrame(passo);
+  };
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const obsNum = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { contar(e.target); obsNum.unobserve(e.target); }
+    }), { threshold: 0.6 });
+    document.querySelectorAll("[data-count]").forEach((el) => obsNum.observe(el));
   }
 
   // Visualizador de certificados

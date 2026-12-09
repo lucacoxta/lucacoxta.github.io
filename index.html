@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
   <script>
     // aplica o tema salvo antes de desenhar a página
     try { const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -61,15 +61,16 @@
             <p class="lead">Crio sites e aplicativos, gosto de design e de fazer coisas que as pessoas usam e lembram. Aqui você conhece um pouco de mim e do que eu construo.</p>
             <div class="hero__actions">
               <a href="#projetos" class="btn btn--main">Ver meus projetos <span aria-hidden="true">→</span></a>
-              <a href="#sobre" class="btn btn--ghost">Me conheça</a>
+              <a href="assets/curriculo-lucas-costa.pdf" class="btn btn--ghost" download="Curriculo-Lucas-Costa.pdf">Baixar currículo <span aria-hidden="true">↓</span></a>
             </div>
           </div>
 
           <figure class="hero__photo">
             <div class="photo-card">
               <img src="assets/foto.jpg" alt="Foto de Lucas Costa" width="600" height="600">
+              <img class="photo-card__pixel" src="assets/logo-pixel.png?v=2" alt="" aria-hidden="true" width="160" height="160">
             </div>
-            <figcaption class="sticker sticker--a"><b>@lucacoxta</b><span>no GitHub</span></figcaption>
+            <figcaption class="sticker sticker--a"><b>@lucacoxta</b><span>passe o mouse na foto</span></figcaption>
             <button type="button" class="sticker sticker--b" id="musica" aria-expanded="false" aria-controls="player">
               <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span> Linkin Park no fone
             </button>
@@ -84,10 +85,10 @@
         </div>
 
         <dl class="metrics">
-          <div><dt>4</dt><dd>projetos publicados no GitHub Pages</dd></div>
-          <div><dt>960h</dt><dd>de formação em TIC pelo Talento Tech-PR</dd></div>
-          <div><dt>9,25</dt><dd>conceito final na formação em TIC</dd></div>
-          <div><dt>11</dt><dd>testes automatizados no Campus Connect</dd></div>
+          <div><dt><span data-count="4">4</span></dt><dd>projetos no ar, com código aberto no GitHub</dd></div>
+          <div><dt><span data-count="960">960</span>h</dt><dd>de formação em TIC pelo Talento Tech-PR</dd></div>
+          <div><dt><span data-count="9.25" data-dec="2">9,25</span></dt><dd>conceito final na formação em TIC</dd></div>
+          <div><dt><span data-count="4">4</span></dt><dd>certificados, de Google, Alura, UEPG e UTFPR</dd></div>
         </dl>
       </div>
 
@@ -126,14 +127,9 @@
           <div class="about__block rv">
             <p class="about__label">Competências</p>
             <div class="skills" id="skills"></div>
+            <button type="button" class="skills__more" id="skills-mais" aria-expanded="false">Ver todas as competências <span aria-hidden="true">+</span></button>
           </div>
 
-          <div class="about__actions rv">
-            <a class="btn btn--main" href="https://www.linkedin.com/in/lucasdacostaferreira/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
-            <a class="btn btn--ghost" href="https://github.com/lucacoxta" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-            <a class="btn btn--ghost" href="https://wa.me/5543999241260" target="_blank" rel="noopener">WhatsApp <span aria-hidden="true">↗</span></a>
-            <a class="about__mail" href="mailto:lucasdacostaferreira2@hotmail.com">lucasdacostaferreira2@hotmail.com <span aria-hidden="true">→</span></a>
-          </div>
         </div>
       </div>
     </section>
@@ -184,6 +180,7 @@
             <a href="mailto:lucasdacostaferreira2@hotmail.com" id="email-txt">lucasdacostaferreira2@hotmail.com</a>
             <button class="btn btn--main btn--sm" id="copiar">Copiar e-mail</button>
           </div>
+          <p class="contact__cv"><a href="assets/curriculo-lucas-costa.pdf" download="Curriculo-Lucas-Costa.pdf">Baixar meu currículo em PDF ↓</a></p>
           <div class="socials">
             <a href="https://www.linkedin.com/in/lucasdacostaferreira/" target="_blank" rel="noopener"><b>LinkedIn</b><small>/in/lucasdacostaferreira</small><span aria-hidden="true">↗</span></a>
             <a href="https://github.com/lucacoxta" target="_blank" rel="noopener"><b>GitHub</b><small>/lucacoxta</small><span aria-hidden="true">↗</span></a>
@@ -214,11 +211,11 @@
 
   <footer class="foot">
     <div class="wrap foot__in">
-      <span>© <span id="ano"></span> Lucas Costa · feito à mão com HTML, CSS e JavaScript</span>
+      <span class="foot__me"><img src="assets/logo-pixel.png?v=2" alt="" width="36" height="36"> © <span id="ano"></span> Lucas Costa · feito à mão com HTML, CSS e JavaScript, com Linkin Park no fone</span>
       <a href="#inicio">Voltar ao topo ↑</a>
     </div>
   </footer>
 
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>
