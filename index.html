@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
   <script>
     // aplica o tema salvo antes de desenhar a página
     try { const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -187,19 +187,40 @@
     <section id="contato" class="sec sec--contact">
       <div class="wrap">
         <div class="contact rv">
-          <p class="eyebrow" data-en="04 / Contact">04 / Contato</p>
-          <h2 class="contact__title" data-en-html="Let's <span class=&quot;accent&quot;>talk.</span>">Vamos <span class="accent">conversar?</span></h2>
-          <p class="contact__lead" data-en="Want to chat about projects, technology, design or just say hi? Feel free to send me a message.">Quer trocar uma ideia sobre projetos, tecnologia, design ou só dizer oi? Fique à vontade para me mandar uma mensagem.</p>
-          <div class="email">
-            <a href="mailto:lucasdacostaferreira2@hotmail.com" id="email-txt">lucasdacostaferreira2@hotmail.com</a>
-            <button class="btn btn--main btn--sm" id="copiar">Copiar e-mail</button>
+          <div class="contact__intro">
+            <p class="eyebrow" data-en="04 / Contact">04 / Contato</p>
+            <h2 class="contact__title" data-en-html="Let's <span class=&quot;accent&quot;>talk.</span>">Vamos <span class="accent">conversar?</span></h2>
+            <p class="contact__lead" data-en="Pick a quick reply in the chat or write your own message. It goes straight to my WhatsApp or e-mail.">Escolha uma resposta rápida no chat ou escreva sua mensagem. Ela vai direto para o meu WhatsApp ou e-mail.</p>
+
+            <p class="clock"><span class="clock__dot"></span><span data-en="Right now in Cornélio Procópio, Brazil:">Agora em Cornélio Procópio:</span> <strong id="hora">--:--</strong></p>
+
+            <div class="email">
+              <a href="mailto:lucasdacostaferreira2@hotmail.com" id="email-txt">lucasdacostaferreira2@hotmail.com</a>
+              <button class="btn btn--main btn--sm" id="copiar">Copiar e-mail</button>
+            </div>
+
+            <div class="socials">
+              <a href="https://www.linkedin.com/in/lucasdacostaferreira/" target="_blank" rel="noopener"><b>LinkedIn</b><small>/in/lucasdacostaferreira</small><span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/lucacoxta" target="_blank" rel="noopener"><b>GitHub</b><small>/lucacoxta</small><span aria-hidden="true">↗</span></a>
+              <a href="https://wa.me/5543999241260" target="_blank" rel="noopener"><b>WhatsApp</b><small>(43) 99924-1260</small><span aria-hidden="true">↗</span></a>
+              <a href="https://instagram.com/coxta.luca" target="_blank" rel="noopener"><b>Instagram</b><small>@coxta.luca</small><span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="contact__cv"><a href="assets/curriculo-lucas-costa.pdf" download="Curriculo-Lucas-Costa.pdf" data-en="Download my résumé as PDF (in Portuguese) ↓">Baixar meu currículo em PDF ↓</a></p>
           </div>
-          <p class="contact__cv"><a href="assets/curriculo-lucas-costa.pdf" download="Curriculo-Lucas-Costa.pdf" data-en="Download my résumé as PDF (in Portuguese) ↓">Baixar meu currículo em PDF ↓</a></p>
-          <div class="socials">
-            <a href="https://www.linkedin.com/in/lucasdacostaferreira/" target="_blank" rel="noopener"><b>LinkedIn</b><small>/in/lucasdacostaferreira</small><span aria-hidden="true">↗</span></a>
-            <a href="https://github.com/lucacoxta" target="_blank" rel="noopener"><b>GitHub</b><small>/lucacoxta</small><span aria-hidden="true">↗</span></a>
-            <a href="https://wa.me/5543999241260" target="_blank" rel="noopener"><b>WhatsApp</b><small>(43) 99924-1260</small><span aria-hidden="true">↗</span></a>
-            <a href="https://instagram.com/coxta.luca" target="_blank" rel="noopener"><b>Instagram</b><small>@coxta.luca</small><span aria-hidden="true">↗</span></a>
+
+          <div class="chat" aria-label="Conversa com Lucas" data-en-label="Chat with Lucas">
+            <div class="chat__head">
+              <img src="assets/logo-pixel.png?v=2" alt="" width="40" height="40">
+              <div><strong>Lucas Costa</strong><span><i></i> <span data-en="online now">online agora</span></span></div>
+              <button type="button" class="chat__reset" id="chat-reset" aria-label="Recomeçar conversa" data-en-label="Restart chat" title="Recomeçar">↺</button>
+            </div>
+            <div class="chat__body" id="chat-body" aria-live="polite"></div>
+            <div class="chat__quick" id="chat-quick"></div>
+            <form class="chat__form" id="chat-form">
+              <label class="sr-only" for="chat-msg" data-en="Your message">Sua mensagem</label>
+              <input id="chat-msg" autocomplete="off" placeholder="Escreva uma mensagem..." data-en-ph="Write a message...">
+              <button type="submit" class="chat__send" aria-label="Enviar" data-en-label="Send">➤</button>
+            </form>
           </div>
         </div>
       </div>
@@ -230,6 +251,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>

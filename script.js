@@ -217,6 +217,10 @@
       if (el.dataset.ptLabel === undefined) el.dataset.ptLabel = el.getAttribute("aria-label");
       el.setAttribute("aria-label", lang === "en" ? el.dataset.enLabel : el.dataset.ptLabel);
     });
+    document.querySelectorAll("[data-en-ph]").forEach((el) => {
+      if (el.dataset.ptPh === undefined) el.dataset.ptPh = el.placeholder;
+      el.placeholder = lang === "en" ? el.dataset.enPh : el.dataset.ptPh;
+    });
     raiz.lang = lang === "en" ? "en" : "pt-BR";
     document.title = lang === "en" ? "Lucas Costa | Portfolio" : "Lucas Costa | Portfólio";
     const botao = $("#idioma");
@@ -336,6 +340,8 @@
     try { localStorage.setItem("idioma", lang); } catch (e) {}
     traduzirPagina();
     render();
+    marcarHora();
+    if (chatIniciado) iniciarChat();
   });
 
   // Brilho que segue o mouse nos cards
@@ -486,6 +492,125 @@
   };
   aoRolar();
   addEventListener("scroll", aoRolar, { passive: true });
+
+
+  // =========================================================
+  //  CHAT DO CONTATO
+  // =========================================================
+  const EMAIL = "lucasdacostaferreira2@hotmail.com";
+  const WHATS = "5543999241260";
+  const CHAT = {
+    pt: {
+      ola: ["Oi! 👋 Eu sou o Lucas.", "Quer falar sobre uma vaga, um projeto ou só trocar uma ideia? Escolhe uma opção aqui embaixo ou escreve o que quiser."],
+      opcoes: [
+        { id: "vaga", txt: "Tenho uma oportunidade 💼" },
+        { id: "site", txt: "Quero um site 🌐" },
+        { id: "oi", txt: "Só passei pra dar um oi 👋" }
+      ],
+      vaga: { r: "Que demais! Me manda os detalhes por e-mail ou fala comigo no LinkedIn.", acts: [["E-mail", "mail", "Oportunidade para Lucas Costa", "Oi, Lucas! Vi seu portfólio e queria conversar sobre uma oportunidade."], ["LinkedIn", "linkedin"]] },
+      site: { r: "Bora! Me conta a ideia pelo WhatsApp, que fica mais fácil de conversar.", acts: [["Abrir WhatsApp", "whats", "", "Oi, Lucas! Vi seu portfólio e queria conversar sobre um site."], ["E-mail", "mail", "Projeto de site", "Oi, Lucas! Vi seu portfólio e queria conversar sobre um site."]] },
+      oi: { r: "Oi! Valeu por passar por aqui 😄 Se quiser acompanhar o que eu faço, me segue por lá:", acts: [["Instagram", "insta"], ["GitHub", "github"]] },
+      escrita: "Boa! Por onde você quer mandar essa mensagem?",
+      maisAlgo: "Quer falar de mais alguma coisa?",
+      envWhats: "Enviar no WhatsApp", envMail: "Enviar por e-mail", assunto: "Mensagem pelo portfólio"
+    },
+    en: {
+      ola: ["Hi! 👋 I'm Lucas.", "Want to talk about a job, a project or just chat? Pick an option below or write anything you like."],
+      opcoes: [
+        { id: "vaga", txt: "I have an opportunity 💼" },
+        { id: "site", txt: "I need a website 🌐" },
+        { id: "oi", txt: "Just saying hi 👋" }
+      ],
+      vaga: { r: "Awesome! Send me the details by e-mail or reach me on LinkedIn.", acts: [["E-mail", "mail", "Opportunity for Lucas Costa", "Hi Lucas! I saw your portfolio and would like to talk about an opportunity."], ["LinkedIn", "linkedin"]] },
+      site: { r: "Let's do it! Tell me your idea on WhatsApp, it's easier to chat there.", acts: [["Open WhatsApp", "whats", "", "Hi Lucas! I saw your portfolio and would like to talk about a website."], ["E-mail", "mail", "Website project", "Hi Lucas! I saw your portfolio and would like to talk about a website."]] },
+      oi: { r: "Hi! Thanks for stopping by 😄 If you want to follow what I do, find me here:", acts: [["Instagram", "insta"], ["GitHub", "github"]] },
+      escrita: "Nice! Where do you want to send this message?",
+      maisAlgo: "Anything else you'd like to talk about?",
+      envWhats: "Send on WhatsApp", envMail: "Send by e-mail", assunto: "Message from your portfolio"
+    }
+  };
+  const corpoChat = $("#chat-body");
+  const rapidas = $("#chat-quick");
+  const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let filaChat = Promise.resolve(), sessao = 0;
+  const esc = (x) => x.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const linkDe = ([rotulo, tipo, assunto = "", texto = ""], i) => {
+    const url = {
+      mail: `mailto:${EMAIL}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(texto)}`,
+      whats: `https://wa.me/${WHATS}?text=${encodeURIComponent(texto)}`,
+      linkedin: "https://www.linkedin.com/in/lucasdacostaferreira/",
+      insta: "https://instagram.com/coxta.luca",
+      github: "https://github.com/lucacoxta"
+    }[tipo];
+    return `<a class="${i ? "alt" : ""}" href="${url}" target="_blank" rel="noopener">${esc(rotulo)} ↗</a>`;
+  };
+  const rolarChat = () => { corpoChat.scrollTop = corpoChat.scrollHeight; };
+  const falar = (texto, acoes) => {
+    const minha = sessao;
+    filaChat = filaChat.then(() => new Promise((ok) => {
+      if (minha !== sessao) return ok();
+      const dig = document.createElement("div");
+      dig.className = "typing"; dig.innerHTML = "<i></i><i></i><i></i>";
+      dig.setAttribute("aria-hidden", "true");
+      corpoChat.appendChild(dig); rolarChat();
+      setTimeout(() => {
+        dig.remove();
+        if (minha !== sessao) return ok();
+        const m = document.createElement("div");
+        m.className = "msg msg--eu";
+        m.innerHTML = esc(texto) + (acoes ? `<div class="msg__acts">${acoes.map(linkDe).join("")}</div>` : "");
+        corpoChat.appendChild(m); rolarChat(); ok();
+      }, reduzir ? 50 : Math.min(400 + texto.length * 18, 1400));
+    }));
+    return filaChat;
+  };
+  const euDisse = (texto) => {
+    const m = document.createElement("div");
+    m.className = "msg msg--voce"; m.textContent = texto;
+    corpoChat.appendChild(m); rolarChat();
+  };
+  const mostrarRapidas = (ids) => {
+    const c = CHAT[lang];
+    rapidas.innerHTML = c.opcoes.filter((o) => !ids || ids.includes(o.id)).map((o) => `<button type="button" data-op="${o.id}">${o.txt}</button>`).join("");
+  };
+  const iniciarChat = () => {
+    sessao++; filaChat = Promise.resolve();
+    corpoChat.innerHTML = ""; rapidas.innerHTML = "";
+    const c = CHAT[lang];
+    c.ola.forEach((t) => falar(t));
+    filaChat.then(() => mostrarRapidas());
+  };
+  rapidas.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-op]");
+    if (!b) return;
+    const c = CHAT[lang], op = b.dataset.op;
+    rapidas.innerHTML = "";
+    euDisse(b.textContent);
+    falar(c[op].r, c[op].acts);
+    falar(c.maisAlgo).then(() => mostrarRapidas(c.opcoes.map((o) => o.id).filter((id) => id !== op)));
+  });
+  $("#chat-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const campo = $("#chat-msg"), texto = campo.value.trim();
+    if (!texto) { campo.focus(); return; }
+    const c = CHAT[lang];
+    campo.value = "";
+    euDisse(texto);
+    falar(c.escrita, [[c.envWhats, "whats", "", texto], [c.envMail, "mail", c.assunto, texto]]);
+  });
+  $("#chat-reset").addEventListener("click", iniciarChat);
+  // a conversa só começa quando a pessoa chega no contato
+  let chatIniciado = false;
+  new IntersectionObserver((es, obs) => {
+    if (es.some((x) => x.isIntersecting) && !chatIniciado) { chatIniciado = true; iniciarChat(); obs.disconnect(); }
+  }, { threshold: 0.35 }).observe($(".chat"));
+
+  // Relógio de Cornélio Procópio
+  const hora = $("#hora");
+  const marcarHora = () => {
+    hora.textContent = new Intl.DateTimeFormat(lang === "en" ? "en-US" : "pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" }).format(new Date());
+  };
+  marcarHora(); setInterval(marcarHora, 30000);
 
   // Primeira montagem
   traduzirPagina();
