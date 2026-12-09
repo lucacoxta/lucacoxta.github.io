@@ -4,10 +4,23 @@
   // =========================================================
   const projetos = [
     {
+      nome: "Tributo ao Linkin Park",
+      tipo: "Landing page",
+      destaque: "Projeto em destaque",
+      img: "assets/projetos/linkin-park.jpg",
+      url: "lucacoxta.github.io/tributo-linkin-park",
+      resumo: "Site de fã sobre a trajetória da banda, da formação em 1996 à volta com From Zero em 2024, com uma homenagem a Chester Bennington.",
+      desafio: "Transformar uma página longa de texto em algo agradável de ler, que contasse a história da banda do começo até hoje.",
+      solucao: "Redesenhei tudo em tema escuro: linha do tempo, discografia em cards clicáveis, seção em memória de Chester e menu fixo que acompanha a leitura.",
+      qualidade: "Responsivo do celular ao desktop, animações ao rolar com IntersectionObserver, respeito ao modo de movimento reduzido e informações revisadas.",
+      stack: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
+      site: "https://lucacoxta.github.io/tributo-linkin-park/",
+      codigo: "https://github.com/lucacoxta/tributo-linkin-park"
+    },
+    {
       nome: "Campus Connect",
       tipo: "Aplicação web",
       contexto: "Projeto da disciplina de Gerência de Configuração e Manutenção de Software · UTFPR",
-      destaque: "Projeto em destaque",
       img: "assets/projetos/campus-connect.jpg",
       url: "lucacoxta.github.io/campus-connect",
       resumo: "Plataforma para divulgar e organizar eventos acadêmicos do campus, com controle de vagas e publicação automatizada.",
@@ -44,19 +57,6 @@
       stack: ["HTML", "CSS", "JavaScript", "localStorage"],
       site: "https://lucacoxta.github.io/him-sneakers/",
       codigo: "https://github.com/lucacoxta/him-sneakers"
-    },
-    {
-      nome: "Tributo ao Linkin Park",
-      tipo: "Landing page",
-      img: "assets/projetos/linkin-park.jpg",
-      url: "lucacoxta.github.io/tributo-linkin-park",
-      resumo: "Site de fã sobre a trajetória da banda, da formação em 1996 à volta com From Zero em 2024, com uma homenagem a Chester Bennington.",
-      desafio: "Transformar uma página longa de texto em algo agradável de ler, que contasse a história da banda do começo até hoje.",
-      solucao: "Redesenhei tudo em tema escuro: linha do tempo, discografia em cards clicáveis, seção em memória de Chester e menu fixo que acompanha a leitura.",
-      qualidade: "Responsivo do celular ao desktop, animações ao rolar com IntersectionObserver, respeito ao modo de movimento reduzido e informações revisadas.",
-      stack: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
-      site: "https://lucacoxta.github.io/tributo-linkin-park/",
-      codigo: "https://github.com/lucacoxta/tributo-linkin-park"
     }
   ];
 
