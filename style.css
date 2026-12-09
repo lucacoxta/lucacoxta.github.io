@@ -445,16 +445,21 @@ p { color: var(--soft); }
 /* ---------- Outros projetos ---------- */
 .more { margin-top: 64px; }
 .more__list { border-top: 1px solid var(--line); }
-.more-row { display: grid; grid-template-columns: 1fr 1.5fr .9fr 190px; gap: 20px; align-items: center; padding: 18px 12px; border-bottom: 1px solid var(--line); transition: background .2s; }
+.more-row { position: relative; cursor: pointer; display: grid; grid-template-columns: 1fr 1.5fr .9fr 150px; gap: 20px; align-items: center; padding: 18px 12px; border-bottom: 1px solid var(--line); transition: background .2s; }
 .more-row:hover { background: var(--card); }
 .more-row strong { font-family: var(--display); font-size: 1.1rem; }
 .more-row strong a { text-decoration: none; }
+.more-row__main::after { content: ""; position: absolute; inset: 0; } /* a linha inteira abre o site */
+.more-row:hover .more-row__main { color: var(--accent); }
+.more-row__code { position: relative; z-index: 1; }
+.more-row__go { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; color: var(--muted); transition: all .25s var(--ease); }
+.more-row:hover .more-row__go { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); transform: rotate(45deg); }
 .more-row strong a:hover { color: var(--accent); }
 .more-row > span { font-size: .92rem; color: var(--soft); }
 .more-row small { font: 500 .74rem/1.4 var(--mono); color: var(--muted); }
-.more-row__links { display: flex; justify-content: flex-end; gap: 14px; font-size: .85rem !important; white-space: nowrap; }
+.more-row__links { display: flex; align-items: center; justify-content: flex-end; gap: 14px; font-size: .85rem !important; white-space: nowrap; }
 .more-row__links a { color: var(--accent); font-weight: 600; text-decoration: none; }
-.more-row__links a:last-child { color: var(--muted); }
+.more-row__links .more-row__code { color: var(--muted); font-weight: 500; }
 .more-row__links a:hover { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 760px) {
   .more-row { grid-template-columns: 1fr; gap: 4px; padding: 16px 4px; }
