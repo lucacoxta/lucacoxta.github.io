@@ -134,8 +134,8 @@
   ];
 
   const formacao = [
-    { quando: { pt: "2022 – em curso", en: "2022 – in progress" }, curso: { pt: "Bacharelado em Engenharia de Software", en: "Bachelor's in Software Engineering" }, inst: { pt: "Universidade Tecnológica Federal do Paraná · Cornélio Procópio", en: "Federal University of Technology – Paraná · Cornélio Procópio" }, tags: { pt: ["UTFPR", "Em curso"], en: ["UTFPR", "In progress"] } },
-    { quando: { pt: "2024 – 2025", en: "2024 – 2025" }, curso: { pt: "Formação em TIC", en: "ICT Training" }, inst: { pt: "Talento Tech-PR / UEPG · web, mobile, Python, POO e banco de dados", en: "Talento Tech-PR / UEPG · web, mobile, Python, OOP and databases" }, tags: { pt: ["960 horas", "Conceito 9,25"], en: ["960 hours", "Final grade 9.25"] } }
+    { quando: { pt: "2022 – em curso", en: "2022 – in progress" }, curso: { pt: "Bacharelado em Engenharia de Software", en: "Bachelor's in Software Engineering" }, inst: { pt: "Universidade Tecnológica Federal do Paraná · Cornélio Procópio", en: "Federal University of Technology – Paraná · Cornélio Procópio" }, tags: { pt: ["Cornélio Procópio", "Em curso"], en: ["Cornélio Procópio", "In progress"] }, logo: "assets/logo-utfpr.png", sigla: "UTFPR" },
+    { quando: { pt: "2024 – 2025", en: "2024 – 2025" }, curso: { pt: "Formação em TIC", en: "ICT Training" }, inst: { pt: "Talento Tech-PR / UEPG · web, mobile, Python, POO e banco de dados", en: "Talento Tech-PR / UEPG · web, mobile, Python, OOP and databases" }, tags: { pt: ["960 horas", "Conceito 9,25"], en: ["960 hours", "Final grade 9.25"] }, logo: "assets/logo-talento-tech.png", sigla: "Talento Tech-PR" }
   ];
 
   const certificados = [
@@ -295,6 +295,7 @@
 
     $("#edu").innerHTML = formacao.map((f) => `
       <article class="degree">
+        <div class="degree__logo"><img src="${f.logo}" alt="${f.sigla}" loading="lazy"></div>
         <span class="degree__when">${t(f.quando)}</span>
         <h3>${t(f.curso)}</h3>
         <p>${t(f.inst)}</p>
