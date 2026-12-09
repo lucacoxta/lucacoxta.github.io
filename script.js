@@ -86,6 +86,15 @@
     }
   ];
 
+  // Linha do tempo resumida da seção Sobre
+  const trajetoria = [
+    ["2025 – hoje", "Assistente Administrativo", "Secretaria de Estado da Educação do Paraná · documentos, relatórios e suporte administrativo", true],
+    ["2025 – 2026", "Diretor de Marketing", "Atlética Fúria XV de Março · campanhas, redes sociais e o site da atlética"],
+    ["2024 – 2025", "Formação em TIC · 960 horas", "Talento Tech-PR / UEPG · web, mobile, Python e banco de dados · conceito 9,25"],
+    ["2022 – hoje", "Engenharia de Software", "UTFPR · Universidade Tecnológica Federal do Paraná, Cornélio Procópio", true],
+    ["2022", "Agente Recenseador", "IBGE · Censo Demográfico · coleta de dados em campo e atendimento ao público"]
+  ];
+
   const formacao = [
     ["2022 – em curso", "Bacharelado em Engenharia de Software", "UTFPR · Universidade Tecnológica Federal do Paraná, Cornélio Procópio"],
     ["2024 – 2025", "Formação em TIC · 960 horas", "Talento Tech-PR / UEPG · conceito final 9,25 · web, mobile, Python, POO e banco de dados"]
@@ -120,7 +129,8 @@
     ["Back-end e dados", ["Node.js", "Python", "SQL", "SQLite", "MySQL"]],
     ["Qualidade e entrega", ["Git", "GitHub", "GitHub Actions", "CI/CD", "Testes automatizados"]],
     ["Design", ["Figma", "Photoshop", "Canva", "UX/UI"]],
-    ["Métodos e idiomas", ["Scrum", "IA generativa", "Português nativo", "Inglês intermediário (técnico)"]]
+    ["Métodos", ["Scrum", "IA generativa"]],
+    ["Idiomas", ["Português · nativo", "Inglês · intermediário (técnico)"]]
   ];
 
   // =========================================================
@@ -161,14 +171,15 @@
       </div>
     </article>`).join("");
 
-  // Trajetória
-  $("#jobs").innerHTML = experiencias.map((e) => `
-    <li class="step rv${/atual/.test(e.periodo) ? " step--now" : ""}">
-      <span class="step__when">${e.periodo}</span>
-      <h3>${e.cargo}</h3>
-      <p class="step__org">${e.org}</p>
-      <ul>${e.itens.map((i) => `<li>${i}</li>`).join("")}</ul>
+  // Sobre: trajetória e competências
+  $("#journey").innerHTML = trajetoria.map(([quando, titulo, info, agora]) => `
+    <li class="journey__item${agora ? " is-now" : ""}">
+      <span class="journey__when">${quando}</span>
+      <div><strong>${titulo}</strong><span>${info}</span></div>
     </li>`).join("");
+
+  $("#skills").innerHTML = stack.map(([grupo, itens]) => `
+    <div class="skills__row"><span class="skills__name">${grupo}</span><div class="tags">${itens.map((t) => `<span class="tag">${t}</span>`).join("")}</div></div>`).join("");
 
   // Formação
   $("#edu").innerHTML = formacao.map(([periodo, curso, inst]) => `
@@ -186,10 +197,6 @@
         <span>${c.info}${c.paginas.length > 1 ? " · " + c.paginas.length + " páginas" : ""}</span>
       </div>
     </article>`).join("");
-
-  // Ferramentas
-  $("#stack-grid").innerHTML = stack.map(([grupo, itens]) => `
-    <article class="stack__group rv"><h3>${grupo}</h3><div class="chips">${chips(itens)}</div></article>`).join("");
 
   // Visualizador de certificados
   const viewer = $("#viewer");
@@ -279,7 +286,7 @@
   addEventListener("scroll", aoRolar, { passive: true });
 
   // Brilho que segue o mouse nos cards
-  document.querySelectorAll(".project, .tile, .stack__group, .cert").forEach((el) => {
+  document.querySelectorAll(".project, .cert").forEach((el) => {
     el.addEventListener("pointermove", (e) => {
       const r = el.getBoundingClientRect();
       el.style.setProperty("--mx", `${e.clientX - r.left}px`);
