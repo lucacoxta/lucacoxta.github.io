@@ -21,40 +21,40 @@
       nome: "Atlética Fúria XV de Março",
       tipo: "Site institucional",
       img: "assets/projetos/furia.jpg",
-      url: "lucacoxta.github.io/Site---f-ria",
+      url: "lucacoxta.github.io/site-atletica-furia",
       resumo: "Site oficial da atlética da UTFPR-CP, criado para fortalecer a marca e aproximar a comunidade acadêmica.",
       desafio: "Reunir em um só lugar a história, as modalidades, a diretoria, os parceiros e os eventos da atlética.",
       solucao: "Site com 7 páginas, banner em vídeo, chamadas para associação e design alinhado à identidade visual da marca.",
       qualidade: "Animações de entrada com IntersectionObserver, menu responsivo em JavaScript e layout adaptado para celular.",
       stack: ["HTML", "CSS", "JavaScript", "UX/UI"],
-      site: "https://lucacoxta.github.io/Site---f-ria/",
-      codigo: "https://github.com/lucacoxta/Site---f-ria"
+      site: "https://lucacoxta.github.io/site-atletica-furia/",
+      codigo: "https://github.com/lucacoxta/site-atletica-furia"
     },
     {
       nome: "HIM!® Sneakers",
       tipo: "E-commerce (vitrine)",
       img: "assets/projetos/him.jpg",
-      url: "lucacoxta.github.io/ProjetoSiteFrontEnd",
+      url: "lucacoxta.github.io/him-sneakers",
       resumo: "Vitrine de uma marca de sneakers inspirada na cultura urbana, com identidade visual própria.",
       desafio: "Apresentar produtos e a história da marca com uma navegação simples e visual forte.",
       solucao: "Catálogo com imagens e preços, página de detalhes do produto e seções de vídeos, contato, trabalhe conosco e história.",
       qualidade: "Estrutura em 6 páginas com menu único, layout responsivo e publicação no GitHub Pages.",
       stack: ["HTML", "CSS", "GitHub Pages"],
-      site: "https://lucacoxta.github.io/ProjetoSiteFrontEnd/",
-      codigo: "https://github.com/lucacoxta/ProjetoSiteFrontEnd"
+      site: "https://lucacoxta.github.io/him-sneakers/",
+      codigo: "https://github.com/lucacoxta/him-sneakers"
     },
     {
       nome: "Tributo ao Linkin Park",
       tipo: "Landing page",
       img: "assets/projetos/linkin-park.jpg",
-      url: "lucacoxta.github.io/Tributo-a-banda-Linkin-Parkk",
+      url: "lucacoxta.github.io/tributo-linkin-park",
       resumo: "Página temática sobre a trajetória da banda, com foco em conteúdo bem organizado e leitura agradável.",
       desafio: "Organizar muito conteúdo (história, discografia, prêmios e curiosidades) em uma única página.",
       solucao: "Seções bem divididas, tributo a Chester Bennington e links para músicas e vídeos.",
       qualidade: "Projeto planejado com cronograma de etapas, testes de responsividade e publicação no GitHub Pages.",
       stack: ["HTML", "CSS", "GitHub Pages"],
-      site: "https://lucacoxta.github.io/Tributo-a-banda-Linkin-Parkk/",
-      codigo: "https://github.com/lucacoxta/Tributo-a-banda-Linkin-Parkk"
+      site: "https://lucacoxta.github.io/tributo-linkin-park/",
+      codigo: "https://github.com/lucacoxta/tributo-linkin-park"
     }
   ];
 
