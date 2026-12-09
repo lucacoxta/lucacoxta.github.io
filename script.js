@@ -24,8 +24,8 @@
       url: "lucacoxta.github.io/site-atletica-furia",
       resumo: "Site oficial da atlética da UTFPR-CP, criado para fortalecer a marca e aproximar a comunidade acadêmica.",
       desafio: "Reunir em um só lugar a história, as modalidades, a diretoria, os parceiros e os eventos da atlética.",
-      solucao: "Site com 7 páginas, banner em vídeo, chamadas para associação e design alinhado à identidade visual da marca.",
-      qualidade: "Animações de entrada com IntersectionObserver, menu responsivo em JavaScript e layout adaptado para celular.",
+      solucao: "Site com 7 páginas na identidade preta e amarela da Fúria: modalidades com contato direto no WhatsApp, diretoria organizada por setores e formulário de contato que funciona sem servidor.",
+      qualidade: "Imagens otimizadas de mais de 40 MB para 1,4 MB, layout responsivo, animações com IntersectionObserver, acessibilidade e metadados para redes sociais.",
       stack: ["HTML", "CSS", "JavaScript", "UX/UI"],
       site: "https://lucacoxta.github.io/site-atletica-furia/",
       codigo: "https://github.com/lucacoxta/site-atletica-furia"
