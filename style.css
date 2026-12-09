@@ -186,8 +186,8 @@ p { color: var(--soft); }
 .about__grid { display: grid; grid-template-columns: .82fr 1.18fr; gap: clamp(40px, 7vw, 110px); align-items: start; }
 .about__intro { position: sticky; top: 110px; }
 .about__title { font-size: clamp(3rem, 6vw, 5rem); font-weight: 800; letter-spacing: -.045em; line-height: .95; margin-bottom: 44px; }
-.about__photo { position: relative; margin: 0 0 0 0; width: min(360px, 100%); }
-.about__photo img { position: relative; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 20px; box-shadow: 14px 14px 0 -1.5px var(--bg), 14px 14px 0 0 var(--accent); filter: grayscale(1) contrast(1.05); transition: filter .5s; }
+.about__photo { position: relative; margin: 0; width: min(280px, 100%); }
+.about__photo img { position: relative; width: 100%; height: auto; aspect-ratio: 4 / 5; object-position: center 30%; object-fit: cover; border-radius: 20px; box-shadow: 14px 14px 0 -1.5px var(--bg), 14px 14px 0 0 var(--accent); filter: grayscale(1) contrast(1.05); transition: filter .5s; }
 .about__photo:hover img { filter: grayscale(0); }
 .about__photo figcaption { margin-top: 34px; font: 500 .72rem/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 
@@ -371,7 +371,7 @@ p { color: var(--soft); }
   .kicker { font-size: .76rem; }
   .projects, .certs, .edu { grid-template-columns: 1fr; }
   .about__intro { grid-template-columns: 1fr; }
-  .about__photo { width: calc(100% - 14px); }
+  .about__photo { width: min(260px, calc(100% - 14px)); }
   .journey__item { grid-template-columns: 1fr; gap: 2px; }
   .skills__row { grid-template-columns: 1fr; gap: 6px; }
   .skills__name { line-height: 1.4; }
