@@ -48,11 +48,11 @@
       tipo: "Landing page",
       img: "assets/projetos/linkin-park.jpg",
       url: "lucacoxta.github.io/tributo-linkin-park",
-      resumo: "Página temática sobre a trajetória da banda, com foco em conteúdo bem organizado e leitura agradável.",
-      desafio: "Organizar muito conteúdo (história, discografia, prêmios e curiosidades) em uma única página.",
-      solucao: "Seções bem divididas, tributo a Chester Bennington e links para músicas e vídeos.",
-      qualidade: "Projeto planejado com cronograma de etapas, testes de responsividade e publicação no GitHub Pages.",
-      stack: ["HTML", "CSS", "GitHub Pages"],
+      resumo: "Site de fã sobre a trajetória da banda, da formação em 1996 à volta com From Zero em 2024, com uma homenagem a Chester Bennington.",
+      desafio: "Transformar uma página longa de texto em algo agradável de ler, que contasse a história da banda do começo até hoje.",
+      solucao: "Redesenhei tudo em tema escuro: linha do tempo, discografia em cards clicáveis, seção em memória de Chester e menu fixo que acompanha a leitura.",
+      qualidade: "Responsivo do celular ao desktop, animações ao rolar com IntersectionObserver, respeito ao modo de movimento reduzido e informações revisadas.",
+      stack: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
       site: "https://lucacoxta.github.io/tributo-linkin-park/",
       codigo: "https://github.com/lucacoxta/tributo-linkin-park"
     }
