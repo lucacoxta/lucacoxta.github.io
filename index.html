@@ -1,189 +1,203 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lucas Costa | Portfólio</title>
-  <meta name="claude:search" content="Portfólio pessoal de um estudante de Engenharia de Software, escuro com fundo quadriculado e destaques em verde. Mostra uma ficha de perfil, a história dele com fotos, projetos web em molduras de navegador, trajetória, formação com certificados em PDF e contato. Página pessoal estilo sobre mim.">
-  <meta name="description" content="Lucas Costa — desenvolvedor front-end e estudante de Engenharia de Software na UTFPR. Projetos, experiência, formação e contato.">
+  <meta name="claude:search" content="Portfólio pessoal de um estudante de Engenharia de Software, com tema escuro e claro e destaques em verde-limão. Topo com nome grande e foto, sobre mim em blocos, projetos web em cards, trajetória em linha do tempo, formação com certificados em PDF e contato. Página pessoal estilo sobre mim.">
+  <meta name="description" content="Lucas Costa: estudante de Engenharia de Software na UTFPR. Sites, apps em Flutter e design. Projetos, trajetória, formação e contato.">
+  <meta name="theme-color" content="#0c0d0c">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=4">
+  <script>
+    // aplica o tema salvo antes de desenhar a página
+    try { const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
 </head>
 <body>
+  <div class="progress" aria-hidden="true"></div>
 
   <header class="top">
     <div class="wrap top__in">
-      <a href="#inicio" class="logo" aria-label="Início">
-        <span class="logo__mark">lc<i>_</i></span>
+      <a href="#inicio" class="logo" aria-label="Lucas Costa, início">
+        <span class="logo__mark">LC</span>
         <span class="logo__name">Lucas Costa</span>
       </a>
-      <button class="menu" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
-      <nav class="nav">
+      <nav class="nav" id="nav" aria-label="Menu principal">
         <a href="#sobre">Sobre</a>
         <a href="#projetos">Projetos</a>
-        <a href="#experiencia">Trajetória</a>
+        <a href="#trajetoria">Trajetória</a>
         <a href="#formacao">Formação</a>
-        <a href="#contato" class="nav__cta">Contato</a>
+        <a href="#contato">Contato</a>
       </nav>
+      <div class="top__tools">
+        <button class="icon-btn" id="tema" aria-label="Mudar para o tema claro" title="Mudar tema">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
+        </button>
+        <a href="#contato" class="btn btn--main btn--sm top__cta">Fale comigo</a>
+        <button class="icon-btn menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+      </div>
     </div>
   </header>
 
   <main>
-    <!-- HERO -->
+    <!-- TOPO -->
     <section id="inicio" class="hero">
-      <div class="wrap hero__grid">
-        <div class="hero__copy">
-          <p class="status"><i></i> Cornélio Procópio, PR · UTFPR</p>
-          <h1>Oi, eu sou o <em>Lucas</em>.</h1>
-          <p class="lead">
-            Estudo Engenharia de Software, crio sites e aplicativos e cuido do marketing da
-            atlética da minha faculdade. Gosto de juntar código e design para fazer coisas que as
-            pessoas usam e lembram. Aqui você conhece um pouco de mim e do que eu construo.
-          </p>
-          <div class="hero__actions">
-            <a href="#sobre" class="btn btn--main">Me conheça</a>
-            <a href="#projetos" class="btn btn--ghost">Ver meus projetos</a>
-          </div>
-        </div>
-
-        <!-- Ficha de perfil -->
-        <aside class="panel" aria-label="Perfil">
-          <div class="panel__bar">
-            <span class="dots"><i></i><i></i><i></i></span>
-            <span class="mono">lucas-costa / perfil</span>
-            <span class="pill">online</span>
-          </div>
-          <div class="panel__profile">
-            <img src="assets/foto.jpg" alt="Foto de Lucas Costa" width="72" height="72">
-            <div>
-              <strong>Lucas da Costa Ferreira</strong>
-              <span>@lucacoxta · Engenharia de Software</span>
+      <div class="wrap">
+        <div class="hero__grid">
+          <div class="hero__copy">
+            <p class="kicker"><i class="dot"></i> Cornélio Procópio, PR · Engenharia de Software na UTFPR</p>
+            <h1 class="hero__title">
+              <span class="line"><span>Oi, eu sou o</span></span>
+              <span class="line"><span class="accent">Lucas Costa.</span></span>
+            </h1>
+            <p class="lead">Crio sites e aplicativos, gosto de design e de fazer coisas que as pessoas usam e lembram. Aqui você conhece um pouco de mim e do que eu construo.</p>
+            <div class="hero__actions">
+              <a href="#projetos" class="btn btn--main">Ver meus projetos <span aria-hidden="true">→</span></a>
+              <a href="#sobre" class="btn btn--ghost">Me conheça</a>
             </div>
           </div>
-          <ol class="pipe">
-            <li><b>mora em</b><span>Cornélio Procópio, Paraná</span></li>
-            <li><b>estuda</b><span>Engenharia de Software na UTFPR</span></li>
-            <li><b>cria</b><span>Sites, apps em Flutter e artes digitais</span></li>
-            <li><b>trabalha</b><span>Na Secretaria de Educação do Paraná</span></li>
-            <li><b>ouve</b><span>Rock, com Linkin Park no topo da lista</span></li>
-          </ol>
-          <p class="panel__foot mono"><i></i> sempre aprendendo algo novo</p>
-        </aside>
+
+          <figure class="hero__photo">
+            <div class="photo-card">
+              <img src="assets/foto.jpg" alt="Foto de Lucas Costa" width="600" height="600">
+            </div>
+            <figcaption class="sticker sticker--a"><b>@lucacoxta</b><span>no GitHub</span></figcaption>
+            <figcaption class="sticker sticker--b"><span aria-hidden="true">♪</span> Linkin Park no fone</figcaption>
+          </figure>
+        </div>
+
+        <dl class="metrics">
+          <div><dt>4</dt><dd>projetos publicados no GitHub Pages</dd></div>
+          <div><dt>960h</dt><dd>de formação em TIC pelo Talento Tech-PR</dd></div>
+          <div><dt>9,25</dt><dd>conceito final na formação em TIC</dd></div>
+          <div><dt>11</dt><dd>testes automatizados no Campus Connect</dd></div>
+        </dl>
       </div>
 
-      <div class="wrap">
-        <dl class="metrics">
-          <div><dt>4</dt><dd>projetos publicados<br>no GitHub Pages</dd></div>
-          <div><dt>960h</dt><dd>de formação em TIC<br>Talento Tech-PR / UEPG</dd></div>
-          <div><dt>9,25</dt><dd>conceito final<br>na formação em TIC</dd></div>
-          <div><dt>11</dt><dd>testes automatizados<br>no Campus Connect</dd></div>
-        </dl>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Flutter</span><span>Dart</span><span>Node.js</span><span>Python</span><span>GitHub Actions</span><span>Figma</span><span>Photoshop</span><span>UX/UI</span><span>Scrum</span>
+          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Flutter</span><span>Dart</span><span>Node.js</span><span>Python</span><span>GitHub Actions</span><span>Figma</span><span>Photoshop</span><span>UX/UI</span><span>Scrum</span>
+        </div>
       </div>
     </section>
 
-    <!-- SOBRE MIM -->
+    <!-- SOBRE -->
     <section id="sobre" class="sec">
-      <div class="wrap me">
-        <figure class="me__photo rv">
-          <img src="assets/lucas-pb.jpg" alt="Lucas Costa em foto preto e branco" loading="lazy">
-          <figcaption class="mono">lucas da costa ferreira</figcaption>
-        </figure>
-        <div class="me__text">
-          <p class="mono tag-line">// sobre mim</p>
+      <div class="wrap">
+        <header class="head rv">
+          <p class="eyebrow">01 · Sobre mim</p>
           <h2>Um pouco da minha história.</h2>
-          <p>Entrei em Engenharia de Software na UTFPR em 2022. No mesmo ano trabalhei como recenseador do IBGE no Censo, coletando dados em campo, e foi ali que aprendi a conversar com todo tipo de gente e a cuidar de cada informação com atenção.</p>
-          <p>Em 2024 comecei a formação em Tecnologia da Informação e Comunicação do Talento Tech-PR: foram 960 horas de web, mobile, Python e banco de dados, que concluí com conceito 9,25. Foi quando os projetos começaram a sair do papel.</p>
-          <p>Hoje divido o tempo entre a faculdade e o trabalho como assistente administrativo na Secretaria de Educação do Paraná. Até maio de 2026 fui diretor de marketing da Atlética Fúria XV de Março, onde comecei como assessor e acabei criando também o site da atlética.</p>
-          <p>Música sempre fez parte disso tudo. O Linkin Park me acompanhou na adolescência, e por isso um dos meus projetos é um site em homenagem à banda.</p>
+        </header>
 
-          <div class="likes">
-            <p class="mono tag-line">// fora do código</p>
-            <ul>
-              <li><b>Design</b><span>artes, identidade visual e redes sociais</span></li>
-              <li><b>Música</b><span>rock e as bandas que marcaram minha vida</span></li>
-              <li><b>Cultura urbana</b><span>streetwear e sneakers, inspiração da HIM!</span></li>
-              <li><b>Vida universitária</b><span>eventos e a comunidade da Atlética Fúria</span></li>
+        <div class="bento">
+          <figure class="tile tile--photo rv">
+            <img src="assets/lucas-pb.jpg" alt="Lucas Costa em foto preto e branco" loading="lazy" width="600" height="800">
+            <figcaption>Lucas da Costa Ferreira</figcaption>
+          </figure>
+
+          <article class="tile tile--story rv">
+            <p>Entrei em <b>Engenharia de Software na UTFPR</b> em 2022. No mesmo ano trabalhei como recenseador do IBGE no Censo, coletando dados em campo, e foi ali que aprendi a conversar com todo tipo de gente e a cuidar de cada informação com atenção.</p>
+            <p>Em 2024 comecei a formação em Tecnologia da Informação e Comunicação do <b>Talento Tech-PR</b>: foram 960 horas de web, mobile, Python e banco de dados, que concluí com conceito 9,25. Foi quando os projetos começaram a sair do papel.</p>
+            <p>Hoje divido o tempo entre a faculdade e o trabalho como assistente administrativo na <b>Secretaria de Educação do Paraná</b>. Até maio de 2026 fui diretor de marketing da <b>Atlética Fúria XV de Março</b>, onde comecei como assessor e acabei criando também o site da atlética.</p>
+            <p>Música sempre fez parte disso tudo. O Linkin Park me acompanhou na adolescência, e por isso um dos meus projetos é um site em homenagem à banda.</p>
+          </article>
+
+          <article class="tile tile--now rv">
+            <p class="tile__label">Agora</p>
+            <ul class="now">
+              <li><span>estudo</span>Engenharia de Software na UTFPR</li>
+              <li><span>trabalho</span>Secretaria de Educação do Paraná</li>
+              <li><span>crio</span>Sites, apps em Flutter e artes digitais</li>
+              <li><span>ouço</span>Rock, com Linkin Park no topo da lista</li>
             </ul>
-          </div>
+          </article>
+
+          <article class="tile tile--likes rv">
+            <p class="tile__label">Fora do código</p>
+            <ul class="likes">
+              <li><b>Design</b>artes, identidade visual e redes sociais</li>
+              <li><b>Música</b>rock e as bandas que marcaram minha vida</li>
+              <li><b>Cultura urbana</b>streetwear e sneakers, inspiração da HIM!</li>
+              <li><b>Vida universitária</b>eventos e a comunidade da Atlética Fúria</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- PROJETOS -->
-    <section id="projetos" class="sec sec--band">
+    <section id="projetos" class="sec sec--alt">
       <div class="wrap">
-        <header class="head head--split">
+        <header class="head head--split rv">
           <div>
-            <p class="mono tag-line">// projetos</p>
+            <p class="eyebrow">02 · Projetos</p>
             <h2>Coisas que eu construí.</h2>
           </div>
-          <p class="head__note">Projetos da faculdade, de cursos e feitos por conta própria. Todos estão no ar e com o código aberto.</p>
+          <p>Projetos da faculdade, de cursos e feitos por conta própria. Todos estão no ar e com o código aberto.</p>
         </header>
-        <div class="cases" id="cases"></div>
+        <div class="projects" id="cases"></div>
       </div>
     </section>
 
-    <!-- EXPERIÊNCIA -->
-    <section id="experiencia" class="sec">
-      <div class="wrap two">
-        <header class="head head--side">
-          <p class="mono tag-line">// trajetória</p>
+    <!-- TRAJETÓRIA -->
+    <section id="trajetoria" class="sec">
+      <div class="wrap split">
+        <header class="head head--side rv">
+          <p class="eyebrow">03 · Trajetória</p>
           <h2>Por onde eu passei.</h2>
-          <p class="head__note">Cada experiência me ensinou algo diferente: organização, liderança e comunicação.</p>
+          <p>Cada experiência me ensinou algo diferente: organização, liderança e comunicação.</p>
         </header>
-        <div class="jobs" id="jobs"></div>
+        <ol class="timeline" id="jobs"></ol>
       </div>
     </section>
 
     <!-- FORMAÇÃO -->
-    <section id="formacao" class="sec sec--band">
-      <div class="wrap two">
-        <header class="head head--side">
-          <p class="mono tag-line">// formação</p>
-          <h2>O que eu estudei.</h2>
-          <p class="head__note">A graduação e os cursos que fiz pelo caminho. Clique em um certificado para ver em tamanho grande.</p>
+    <section id="formacao" class="sec sec--alt">
+      <div class="wrap">
+        <header class="head head--split rv">
+          <div>
+            <p class="eyebrow">04 · Formação</p>
+            <h2>O que eu estudei.</h2>
+          </div>
+          <p>A graduação e os cursos que fiz pelo caminho. Clique em um certificado para ver em tamanho grande.</p>
         </header>
-        <div>
-          <div class="edu" id="edu"></div>
-          <div class="cert-grid" id="certs"></div>
-        </div>
+        <div class="edu" id="edu"></div>
+        <div class="certs" id="certs"></div>
       </div>
     </section>
 
-    <!-- STACK -->
+    <!-- FERRAMENTAS -->
     <section id="stack" class="sec">
       <div class="wrap">
-        <header class="head">
-          <p class="mono tag-line">// stack</p>
-          <h2>Ferramentas do meu dia a dia.</h2>
+        <header class="head rv">
+          <p class="eyebrow">05 · Ferramentas</p>
+          <h2>O que eu uso no dia a dia.</h2>
         </header>
         <div class="stack" id="stack-grid"></div>
       </div>
     </section>
 
     <!-- CONTATO -->
-    <section id="contato" class="sec sec--tight">
+    <section id="contato" class="sec sec--contact">
       <div class="wrap">
-        <div class="contact">
-          <div class="contact__copy">
-            <p class="status"><i></i> Me chama por aqui</p>
-            <h2>Vamos conversar?</h2>
-            <p>Quer trocar uma ideia sobre projetos, tecnologia, design ou só dizer oi? Fique à vontade para me mandar uma mensagem.</p>
+        <div class="contact rv">
+          <p class="eyebrow">06 · Contato</p>
+          <h2 class="contact__title">Vamos <span class="accent">conversar?</span></h2>
+          <p class="contact__lead">Quer trocar uma ideia sobre projetos, tecnologia, design ou só dizer oi? Fique à vontade para me mandar uma mensagem.</p>
+          <div class="email">
+            <a href="mailto:lucasdacostaferreira2@hotmail.com" id="email-txt">lucasdacostaferreira2@hotmail.com</a>
+            <button class="btn btn--main btn--sm" id="copiar">Copiar e-mail</button>
           </div>
-          <div class="contact__box">
-            <div class="email">
-              <span class="mono">E-mail</span>
-              <strong id="email-txt">lucasdacostaferreira2@hotmail.com</strong>
-              <button class="btn btn--main btn--sm" id="copiar">Copiar e-mail</button>
-            </div>
-            <div class="contact__links">
-              <a href="https://www.linkedin.com/in/lucasdacostaferreira/" target="_blank" rel="noopener"><span>LinkedIn</span><small>/in/lucasdacostaferreira</small></a>
-              <a href="https://github.com/lucacoxta" target="_blank" rel="noopener"><span>GitHub</span><small>/lucacoxta</small></a>
-              <a href="https://wa.me/5543999241260" target="_blank" rel="noopener"><span>WhatsApp</span><small>(43) 99924-1260</small></a>
-              <a href="https://instagram.com/coxta.luca" target="_blank" rel="noopener"><span>Instagram</span><small>@coxta.luca</small></a>
-            </div>
+          <div class="socials">
+            <a href="https://www.linkedin.com/in/lucasdacostaferreira/" target="_blank" rel="noopener"><b>LinkedIn</b><small>/in/lucasdacostaferreira</small><span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/lucacoxta" target="_blank" rel="noopener"><b>GitHub</b><small>/lucacoxta</small><span aria-hidden="true">↗</span></a>
+            <a href="https://wa.me/5543999241260" target="_blank" rel="noopener"><b>WhatsApp</b><small>(43) 99924-1260</small><span aria-hidden="true">↗</span></a>
+            <a href="https://instagram.com/coxta.luca" target="_blank" rel="noopener"><b>Instagram</b><small>@coxta.luca</small><span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </div>
@@ -209,11 +223,11 @@
 
   <footer class="foot">
     <div class="wrap foot__in">
-      <span class="mono">© <span id="ano"></span> Lucas Costa · feito à mão com HTML, CSS e JavaScript</span>
-      <a href="#inicio" class="mono">voltar ao topo ↑</a>
+      <span>© <span id="ano"></span> Lucas Costa · feito à mão com HTML, CSS e JavaScript</span>
+      <a href="#inicio">Voltar ao topo ↑</a>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>

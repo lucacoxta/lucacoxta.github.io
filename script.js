@@ -126,70 +126,83 @@
   // =========================================================
   //  RENDERIZAÇÃO
   // =========================================================
+  const $ = (sel) => document.querySelector(sel);
   const chips = (lista) => lista.map((t) => `<span class="chip">${t}</span>`).join("");
+  const seta = `<span aria-hidden="true">↗</span>`;
 
-  document.getElementById("cases").innerHTML = projetos.map((p) => `
-    <article class="case rv">
-      <a class="browser" href="${p.site}" target="_blank" rel="noopener" aria-label="Abrir ${p.nome}">
-        <div class="browser__bar"><span class="dots"><i></i><i></i><i></i></span><span class="browser__url">${p.url}</span></div>
-        <div class="browser__shot"><img src="${p.img}" alt="Tela do projeto ${p.nome}" loading="lazy"></div>
+  // Projetos: o primeiro em destaque, os outros em cards
+  $("#cases").innerHTML = projetos.map((p, n) => `
+    <article class="project${n === 0 ? " project--featured" : ""} rv">
+      <a class="project__shot" href="${p.site}" target="_blank" rel="noopener" aria-label="Abrir ${p.nome} ao vivo">
+        <span class="project__url"><i></i><i></i><i></i>${p.url}</span>
+        <img src="${p.img}" alt="Tela do projeto ${p.nome}" loading="lazy">
       </a>
-      <div>
-        <div class="case__meta">
-          ${p.destaque ? `<span class="badge badge--g">${p.destaque}</span>` : ""}
+      <div class="project__body">
+        <div class="project__meta">
           <span class="badge">${p.tipo}</span>
+          ${p.destaque ? `<span class="badge badge--accent">${p.destaque}</span>` : ""}
         </div>
         <h3>${p.nome}</h3>
-        ${p.contexto ? `<p class="case__ctx">${p.contexto}</p>` : ""}
-        <p class="case__lead">${p.resumo}</p>
-        <dl>
-          <div><dt>a ideia</dt><dd>${p.desafio}</dd></div>
-          <div><dt>o que fiz</dt><dd>${p.solucao}</dd></div>
-          <div><dt>detalhes</dt><dd>${p.qualidade}</dd></div>
-        </dl>
+        ${p.contexto ? `<p class="project__ctx">${p.contexto}</p>` : ""}
+        <p class="project__lead">${p.resumo}</p>
+        <details class="project__more"${n === 0 ? " open" : ""}>
+          <summary>Como eu fiz</summary>
+          <dl>
+            <div><dt>A ideia</dt><dd>${p.desafio}</dd></div>
+            <div><dt>O que fiz</dt><dd>${p.solucao}</dd></div>
+            <div><dt>Detalhes</dt><dd>${p.qualidade}</dd></div>
+          </dl>
+        </details>
         <div class="chips">${chips(p.stack)}</div>
-        <div class="case__links">
-          <a class="btn btn--main btn--sm" href="${p.site}" target="_blank" rel="noopener">Ver ao vivo ↗</a>
-          <a class="btn btn--ghost btn--sm" href="${p.codigo}" target="_blank" rel="noopener">Ver código</a>
+        <div class="project__links">
+          <a class="btn btn--main btn--sm" href="${p.site}" target="_blank" rel="noopener">Ver ao vivo ${seta}</a>
+          <a class="btn btn--ghost btn--sm" href="${p.codigo}" target="_blank" rel="noopener">Código</a>
         </div>
       </div>
     </article>`).join("");
 
-  document.getElementById("jobs").innerHTML = experiencias.map((e) => `
-    <article class="job rv">
-      <div class="job__top"><h3>${e.cargo}</h3><span class="mono">${e.periodo}</span></div>
-      <p class="job__org">${e.org}</p>
+  // Trajetória
+  $("#jobs").innerHTML = experiencias.map((e) => `
+    <li class="step rv${/atual/.test(e.periodo) ? " step--now" : ""}">
+      <span class="step__when">${e.periodo}</span>
+      <h3>${e.cargo}</h3>
+      <p class="step__org">${e.org}</p>
       <ul>${e.itens.map((i) => `<li>${i}</li>`).join("")}</ul>
-    </article>`).join("");
+    </li>`).join("");
 
-  document.getElementById("edu").innerHTML = formacao.map(([periodo, curso, inst]) => `
-    <article class="rv"><span class="mono">${periodo}</span><h3>${curso}</h3><p>${inst}</p></article>`).join("");
+  // Formação
+  $("#edu").innerHTML = formacao.map(([periodo, curso, inst]) => `
+    <article class="edu__item rv"><span class="edu__when">${periodo}</span><h3>${curso}</h3><p>${inst}</p></article>`).join("");
 
-  document.getElementById("certs").innerHTML = certificados.map((c, n) => `
+  $("#certs").innerHTML = certificados.map((c, n) => `
     <article class="cert rv">
       <button class="cert__thumb" data-cert="${n}" aria-label="Ampliar certificado ${c.nome}">
         <img src="${c.paginas[0]}" alt="Certificado ${c.nome}" loading="lazy">
-        <span class="cert__zoom">Ampliar ⤢</span>
+        <span class="cert__zoom">Ampliar</span>
       </button>
       <div class="cert__info">
-        <span class="mono">${c.org} · ${c.data}</span>
+        <span class="cert__org">${c.org} · ${c.data}</span>
         <strong>${c.nome}</strong>
         <span>${c.info}${c.paginas.length > 1 ? " · " + c.paginas.length + " páginas" : ""}</span>
       </div>
     </article>`).join("");
 
-  // Visualizador
-  const viewer = document.getElementById("viewer");
-  const vImg = document.getElementById("v-img");
-  const vPages = document.getElementById("v-pages");
+  // Ferramentas
+  $("#stack-grid").innerHTML = stack.map(([grupo, itens]) => `
+    <article class="stack__group rv"><h3>${grupo}</h3><div class="chips">${chips(itens)}</div></article>`).join("");
+
+  // Visualizador de certificados
+  const viewer = $("#viewer");
+  const vImg = $("#v-img");
+  const vPages = $("#v-pages");
   let atual = 0, pagina = 0;
   const mostrar = () => {
     const c = certificados[atual];
     vImg.src = c.paginas[pagina];
     vImg.alt = "Certificado " + c.nome + (c.paginas.length > 1 ? ", página " + (pagina + 1) : "");
-    document.getElementById("v-title").textContent = c.nome;
-    document.getElementById("v-info").textContent = c.org + " · " + c.data;
-    document.getElementById("v-pdf").href = c.pdf;
+    $("#v-title").textContent = c.nome;
+    $("#v-info").textContent = c.org + " · " + c.data;
+    $("#v-pdf").href = c.pdf;
     vPages.innerHTML = c.paginas.length > 1
       ? c.paginas.map((_, k) => `<button class="${k === pagina ? "on" : ""}" data-pg="${k}">Página ${k + 1}</button>`).join("")
       : "";
@@ -200,13 +213,13 @@
   };
   const fechar = () => { if (viewer.close) viewer.close(); else viewer.removeAttribute("open"); };
   const passo = (d) => { atual = (atual + d + certificados.length) % certificados.length; pagina = 0; mostrar(); };
-  document.getElementById("certs").addEventListener("click", (e) => {
+  $("#certs").addEventListener("click", (e) => {
     const b = e.target.closest("[data-cert]");
     if (b) abrir(Number(b.dataset.cert));
   });
-  document.getElementById("v-close").addEventListener("click", fechar);
-  document.getElementById("v-prev").addEventListener("click", () => passo(-1));
-  document.getElementById("v-next").addEventListener("click", () => passo(1));
+  $("#v-close").addEventListener("click", fechar);
+  $("#v-prev").addEventListener("click", () => passo(-1));
+  $("#v-next").addEventListener("click", () => passo(1));
   vPages.addEventListener("click", (e) => {
     const b = e.target.closest("[data-pg]");
     if (b) { pagina = Number(b.dataset.pg); mostrar(); }
@@ -217,15 +230,12 @@
     if (e.key === "ArrowRight") passo(1);
   });
 
-  document.getElementById("stack-grid").innerHTML = stack.map(([grupo, itens]) => `
-    <article class="rv"><h3>${grupo}</h3><div class="chips">${chips(itens)}</div></article>`).join("");
-
-  document.getElementById("ano").textContent = new Date().getFullYear();
+  $("#ano").textContent = new Date().getFullYear();
 
   // Copiar e-mail
-  const copiar = document.getElementById("copiar");
+  const copiar = $("#copiar");
   copiar.addEventListener("click", async () => {
-    const email = document.getElementById("email-txt").textContent;
+    const email = $("#email-txt").textContent;
     try {
       await navigator.clipboard.writeText(email);
       copiar.textContent = "Copiado ✓";
@@ -235,24 +245,55 @@
     setTimeout(() => { copiar.textContent = "Copiar e-mail"; }, 2200);
   });
 
-  // Menu mobile
-  const topo = document.querySelector(".top");
-  const menu = document.querySelector(".menu");
-  menu.addEventListener("click", () => {
-    const aberto = topo.classList.toggle("open");
-    menu.setAttribute("aria-expanded", aberto);
+  // Tema claro e escuro
+  const raiz = document.documentElement;
+  const botaoTema = $("#tema");
+  const rotuloTema = () => botaoTema.setAttribute("aria-label", raiz.dataset.theme === "dark" ? "Mudar para o tema claro" : "Mudar para o tema escuro");
+  rotuloTema();
+  botaoTema.addEventListener("click", () => {
+    raiz.dataset.theme = raiz.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("tema", raiz.dataset.theme); } catch (e) {}
+    rotuloTema();
   });
-  document.querySelectorAll(".nav a").forEach((a) => a.addEventListener("click", () => {
-    topo.classList.remove("open");
-    menu.setAttribute("aria-expanded", false);
-  }));
+
+  // Menu no celular
+  const topo = $(".top");
+  const menu = $(".menu");
+  const setMenu = (aberto) => {
+    topo.classList.toggle("open", aberto);
+    menu.setAttribute("aria-expanded", aberto);
+    menu.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
+  };
+  menu.addEventListener("click", () => setMenu(!topo.classList.contains("open")));
+  document.querySelectorAll(".nav a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+
+  // Barra de progresso e cabeçalho ao rolar
+  const barra = $(".progress");
+  const aoRolar = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    barra.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+    topo.classList.toggle("solid", scrollY > 20);
+  };
+  aoRolar();
+  addEventListener("scroll", aoRolar, { passive: true });
+
+  // Brilho que segue o mouse nos cards
+  document.querySelectorAll(".project, .tile, .stack__group, .cert").forEach((el) => {
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      el.style.setProperty("--my", `${e.clientY - r.top}px`);
+    });
+  });
 
   // Animação de entrada
+  document.documentElement.classList.add("js");
   const revelar = new IntersectionObserver((entradas) => {
     entradas.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add("in"); revelar.unobserve(e.target); }
     });
-  }, { threshold: 0.1 });
+  }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
   document.querySelectorAll(".rv").forEach((el) => revelar.observe(el));
 
   // Link ativo no menu
