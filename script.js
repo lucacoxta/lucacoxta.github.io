@@ -6,6 +6,10 @@
   const projetos = [
     {
       nome: "Tributo ao Linkin Park",
+      texto: {
+        pt: "Site de fã sobre a trajetória da banda, de <b>1996 ao From Zero</b>, com uma homenagem a Chester Bennington. Tem <b>player de vídeos</b>, <b>quiz com pontuação</b>, carrossel de letras e <b>atalhos de teclado</b>, tudo responsivo e com suporte a movimento reduzido.",
+        en: "A fan site about the band's story, from <b>1996 to From Zero</b>, with a tribute to Chester Bennington. It has a <b>video player</b>, a <b>scored quiz</b>, a lyrics carousel and <b>keyboard shortcuts</b>, all responsive and with reduced motion support."
+      },
       nomeEn: "Linkin Park Tribute",
       tipo: { pt: "Site interativo", en: "Interactive website" },
       destaque: { pt: "Projeto em destaque", en: "Featured project" },
@@ -33,6 +37,10 @@
     },
     {
       nome: "PixelMe",
+      texto: {
+        pt: "Gerador de <b>avatar em pixel art</b>: a pessoa envia uma foto e recebe a versão em estilo de jogo. Recorte com zoom, <b>paletas de jogos</b> ou cores tiradas da foto com <b>k-means</b>, remoção de fundo e pontilhado, com <b>processamento 100% no navegador</b>.",
+        en: "A <b>pixel art avatar</b> generator: upload a photo and get a video game style version. Zoom cropping, <b>game palettes</b> or colors taken from the photo with <b>k-means</b>, background removal and dithering, with <b>100% in-browser processing</b>."
+      },
       tipo: { pt: "Ferramenta web", en: "Web tool" },
       img: "assets/projetos/pixelme.jpg",
       url: "lucacoxta.github.io/pixelme",
@@ -58,6 +66,10 @@
     },
     {
       nome: "Campus Connect",
+      texto: {
+        pt: "Plataforma para <b>eventos acadêmicos</b> do campus, com busca, filtros e <b>reserva de vagas</b> que nunca passa do limite. Tem <b>11 testes automatizados</b> e <b>pipeline CI/CD</b> no GitHub Actions: o deploy só acontece se o build e os testes passarem.",
+        en: "A platform for <b>campus events</b>, with search, filters and <b>seat booking</b> that never goes over the limit. It has <b>11 automated tests</b> and a <b>CI/CD pipeline</b> on GitHub Actions: it only deploys if the build and tests pass."
+      },
       tipo: { pt: "Aplicação web", en: "Web app" },
       contexto: {
         pt: "Projeto da disciplina de Gerência de Configuração e Manutenção de Software · UTFPR",
@@ -87,6 +99,10 @@
     },
     {
       nome: "Atlética Fúria XV de Março",
+      texto: {
+        pt: "Site oficial da atlética da UTFPR-CP, com <b>7 páginas</b> na identidade preta e amarela da Fúria: modalidades com <b>contato direto no WhatsApp</b>, diretoria e formulário sem servidor. Imagens otimizadas de <b>40 MB para 1,4 MB</b>.",
+        en: "Official website of UTFPR-CP's student sports association, with <b>7 pages</b> in Fúria's black and yellow identity: sports with <b>direct WhatsApp contact</b>, the board and a serverless form. Images optimized from <b>40 MB to 1.4 MB</b>."
+      },
       tipo: { pt: "Site institucional", en: "Institutional website" },
       img: "assets/projetos/furia.jpg",
       url: "lucacoxta.github.io/site-atletica-furia",
@@ -112,6 +128,10 @@
     },
     {
       nome: "HIM! Sneakers",
+      texto: {
+        pt: "Loja de sneakers com <b>catálogo gerado em JavaScript</b>, filtro, ordenação, página de produto e <b>carrinho salvo no localStorage</b>, sem backend e sem framework. GIFs de <b>77 MB viraram vídeos de 3 MB</b>.",
+        en: "A sneaker store with a <b>catalog generated in JavaScript</b>, filters, sorting, product pages and a <b>cart saved in localStorage</b>, with no backend and no framework. <b>77 MB of GIFs became 3 MB of video</b>."
+      },
       tipo: { pt: "E-commerce (loja fictícia)", en: "E-commerce (mock store)" },
       contexto: {
         pt: "Projeto final da disciplina de Programação Web Front-end · UTFPR",
@@ -140,6 +160,16 @@
       codigo: "https://github.com/lucacoxta/him-sneakers"
     }
   ];
+
+  // Ícones das tecnologias (Simple Icons)
+  const ICONES = {
+    "HTML": "M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z",
+    "CSS": "M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm17.09 4.413L5.41 4.41l.213 2.622 10.125.002-.255 2.716h-6.64l.24 2.573h6.182l-.366 3.523-2.91.804-2.956-.81-.188-2.11h-2.61l.29 3.855L12 19.288l5.373-1.53L18.59 4.414z",
+    "JavaScript": "M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z",
+    "Node.js": "M11.998,24c-0.321,0-0.641-0.084-0.922-0.247l-2.936-1.737c-0.438-0.245-0.224-0.332-0.08-0.383 c0.585-0.203,0.703-0.25,1.328-0.604c0.065-0.037,0.151-0.023,0.218,0.017l2.256,1.339c0.082,0.045,0.197,0.045,0.272,0l8.795-5.076 c0.082-0.047,0.134-0.141,0.134-0.238V6.921c0-0.099-0.053-0.192-0.137-0.242l-8.791-5.072c-0.081-0.047-0.189-0.047-0.271,0 L3.075,6.68C2.99,6.729,2.936,6.825,2.936,6.921v10.15c0,0.097,0.054,0.189,0.139,0.235l2.409,1.392 c1.307,0.654,2.108-0.116,2.108-0.89V7.787c0-0.142,0.114-0.253,0.256-0.253h1.115c0.139,0,0.255,0.112,0.255,0.253v10.021 c0,1.745-0.95,2.745-2.604,2.745c-0.508,0-0.909,0-2.026-0.551L2.28,18.675c-0.57-0.329-0.922-0.945-0.922-1.604V6.921 c0-0.659,0.353-1.275,0.922-1.603l8.795-5.082c0.557-0.315,1.296-0.315,1.848,0l8.794,5.082c0.57,0.329,0.924,0.944,0.924,1.603 v10.15c0,0.659-0.354,1.273-0.924,1.604l-8.794,5.078C12.643,23.916,12.324,24,11.998,24z M19.099,13.993 c0-1.9-1.284-2.406-3.987-2.763c-2.731-0.361-3.009-0.548-3.009-1.187c0-0.528,0.235-1.233,2.258-1.233 c1.807,0,2.473,0.389,2.747,1.607c0.024,0.115,0.129,0.199,0.247,0.199h1.141c0.071,0,0.138-0.031,0.186-0.081 c0.048-0.054,0.074-0.123,0.067-0.196c-0.177-2.098-1.571-3.076-4.388-3.076c-2.508,0-4.004,1.058-4.004,2.833 c0,1.925,1.488,2.457,3.895,2.695c2.88,0.282,3.103,0.703,3.103,1.269c0,0.983-0.789,1.402-2.642,1.402 c-2.327,0-2.839-0.584-3.011-1.742c-0.02-0.124-0.126-0.215-0.253-0.215h-1.137c-0.141,0-0.254,0.112-0.254,0.253 c0,1.482,0.806,3.248,4.655,3.248C17.501,17.007,19.099,15.91,19.099,13.993z",
+    "GitHub Actions": "M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z",
+    "YouTube API": "M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z",
+  };
 
   // Projetos menores, mostrados em lista
   const outros = [
@@ -266,36 +296,29 @@
   const seta = `<span aria-hidden="true">↗</span>`;
 
   const render = () => {
-    $("#cases").innerHTML = projetos.map((p, n) => {
+    const tech = (x) => ICONES[x]
+      ? `<li title="${x}"><svg viewBox="0 0 24 24" role="img" aria-label="${x}"><path d="${ICONES[x]}"/></svg></li>`
+      : `<li class="proj__tag">${x}</li>`;
+    $("#cases").innerHTML = projetos.map((p) => {
       const nome = lang === "en" && p.nomeEn ? p.nomeEn : p.nome;
       return `
-      <article class="project${n === 0 ? " project--featured" : ""} rv in">
-        <a class="project__shot" href="${p.site}" target="_blank" rel="noopener">
-          <span class="project__url"><i></i><i></i><i></i>${p.url}</span>
-          <img src="${p.img}" alt="${nome}" loading="lazy">
+      <article class="proj rv in">
+        <a class="proj__shot" href="${p.site}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img src="${p.img}" alt="" loading="lazy">
         </a>
-        <div class="project__body">
-          <div class="project__meta">
-            <span class="badge">${t(p.tipo)}</span>
-            ${p.destaque ? `<span class="badge badge--accent">${t(p.destaque)}</span>` : ""}
-          </div>
-          <h3>${nome}</h3>
-          ${p.contexto ? `<p class="project__ctx">${t(p.contexto)}</p>` : ""}
-          <p class="project__lead">${t(p.resumo)}</p>
-          <details class="project__more"${n === 0 ? " open" : ""}>
-            <summary>${ui("como")}</summary>
-            <dl>
-              <div><dt>${ui("ideia")}</dt><dd>${t(p.desafio)}</dd></div>
-              <div><dt>${ui("fiz")}</dt><dd>${t(p.solucao)}</dd></div>
-              <div><dt>${ui("detalhes")}</dt><dd>${t(p.qualidade)}</dd></div>
-            </dl>
-          </details>
-          <div class="chips">${chips(p.stack)}</div>
-          <div class="project__links">
-            <a class="btn btn--main btn--sm" href="${p.site}" target="_blank" rel="noopener">${ui("visitar")} ${seta}</a>
-            <a class="btn btn--ghost btn--sm" href="${p.codigo}" target="_blank" rel="noopener">${ui("codigo")}</a>
+        <div class="proj__body">
+          <p class="proj__type">${t(p.tipo)}${p.destaque ? ` <span>· ${t(p.destaque)}</span>` : ""}</p>
+          <h3><a href="${p.site}" target="_blank" rel="noopener">${nome}</a></h3>
+          ${p.contexto ? `<p class="proj__ctx">${t(p.contexto)}</p>` : ""}
+          <p class="proj__text">${t(p.texto)}</p>
+          <div class="proj__foot">
+            <ul class="proj__tech" aria-label="Stack">${p.stack.map(tech).join("")}</ul>
+            <a class="proj__code" href="${p.codigo}" target="_blank" rel="noopener">${ui("codigo")}</a>
           </div>
         </div>
+        <a class="proj__go" href="${p.site}" target="_blank" rel="noopener" aria-label="${ui("visitar")}: ${nome}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
       </article>`;
     }).join("");
 
