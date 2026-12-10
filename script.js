@@ -150,6 +150,11 @@
       paginas: ["assets/certificados/alura-1.jpg"]
     },
     {
+      nome: { pt: "Questão Climática: Desafios e os Resíduos Eletrônicos", en: "Climate Issues: Challenges and E-Waste" }, org: "UTFPR · Extensão", data: { pt: "jul 2026", en: "Jul 2026" },
+      info: { pt: "Palestra de 2 horas · Semana do Meio Ambiente", en: "2-hour talk · Environment Week" }, pdf: "assets/certificados/questao-climatica.pdf",
+      paginas: ["assets/certificados/questao-climatica-1.jpg"]
+    },
+    {
       nome: { pt: "Formação em TIC · 960h", en: "ICT Training · 960h" }, org: "Talento Tech-PR · UEPG", data: { pt: "out 2025", en: "Oct 2025" },
       info: { pt: "Conceito final 9,25 · registro BF955-96D60-E4439", en: "Final grade 9.25 · record BF955-96D60-E4439" }, pdf: "assets/certificados/talento-tech.pdf",
       paginas: ["assets/certificados/talento-tech-1.jpg", "assets/certificados/talento-tech-2.jpg"]
