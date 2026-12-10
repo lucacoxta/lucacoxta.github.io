@@ -32,6 +32,31 @@
       codigo: "https://github.com/lucacoxta/tributo-linkin-park"
     },
     {
+      nome: "PixelMe",
+      tipo: { pt: "Ferramenta web", en: "Web tool" },
+      img: "assets/projetos/pixelme.jpg",
+      url: "lucacoxta.github.io/pixel-avatar",
+      resumo: {
+        pt: "Gerador de avatar em pixel art: a pessoa envia uma foto e recebe a versão em estilo de jogo, pronta para baixar.",
+        en: "A pixel art avatar generator: upload a photo and get a video game style version, ready to download."
+      },
+      desafio: {
+        pt: "Transformar o processo que criou o meu próprio avatar em pixel numa ferramenta que qualquer pessoa usa, sem enviar a foto para servidor nenhum.",
+        en: "Turning the process that created my own pixel avatar into a tool anyone can use, without sending the photo to any server."
+      },
+      solucao: {
+        pt: "Recorte com arrastar e zoom, 6 resoluções, paletas de jogos (PICO-8, Game Boy) ou cores tiradas da foto com k-means, remoção de fundo, contorno e pontilhado.",
+        en: "Drag-and-zoom cropping, 6 resolutions, game palettes (PICO-8, Game Boy) or colors taken from the photo with k-means, background removal, outline and dithering."
+      },
+      qualidade: {
+        pt: "Processamento de imagem 100% no navegador com Canvas, comparação com a foto original, download em até 1024 px e funciona no celular.",
+        en: "Image processing 100% in the browser with Canvas, comparison with the original photo, download up to 1024 px and works on phones."
+      },
+      stack: ["JavaScript", "Canvas API", "HTML", "CSS"],
+      site: "https://lucacoxta.github.io/pixel-avatar/",
+      codigo: "https://github.com/lucacoxta/lucacoxta.github.io/tree/main/pixel-avatar"
+    },
+    {
       nome: "Campus Connect",
       tipo: { pt: "Aplicação web", en: "Web app" },
       contexto: {
