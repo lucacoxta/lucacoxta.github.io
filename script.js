@@ -35,7 +35,7 @@
       nome: "PixelMe",
       tipo: { pt: "Ferramenta web", en: "Web tool" },
       img: "assets/projetos/pixelme.jpg",
-      url: "lucacoxta.github.io/pixel-avatar",
+      url: "lucacoxta.github.io/pixelme",
       resumo: {
         pt: "Gerador de avatar em pixel art: a pessoa envia uma foto e recebe a versão em estilo de jogo, pronta para baixar.",
         en: "A pixel art avatar generator: upload a photo and get a video game style version, ready to download."
@@ -53,8 +53,8 @@
         en: "Image processing 100% in the browser with Canvas, comparison with the original photo, download up to 1024 px and works on phones."
       },
       stack: ["JavaScript", "Canvas API", "HTML", "CSS"],
-      site: "https://lucacoxta.github.io/pixel-avatar/",
-      codigo: "https://github.com/lucacoxta/lucacoxta.github.io/tree/main/pixel-avatar"
+      site: "https://lucacoxta.github.io/pixelme/",
+      codigo: "https://github.com/lucacoxta/pixelme"
     },
     {
       nome: "Campus Connect",
