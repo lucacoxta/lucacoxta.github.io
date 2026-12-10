@@ -13,7 +13,7 @@
       nomeEn: "Linkin Park Tribute",
       tipo: { pt: "Site interativo", en: "Interactive website" },
       destaque: { pt: "Projeto em destaque", en: "Featured project" },
-      img: "assets/projetos/linkin-park.jpg",
+      img: "assets/projetos/linkin-park.jpg?v=2",
       url: "lucacoxta.github.io/tributo-linkin-park",
       resumo: {
         pt: "Site de fã sobre a trajetória da banda, da formação em 1996 à volta com From Zero em 2024, com uma homenagem a Chester Bennington.",
