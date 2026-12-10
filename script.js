@@ -65,37 +65,17 @@
       codigo: "https://github.com/lucacoxta/pixelme"
     },
     {
-      nome: "Campus Connect",
+      nome: "Porsche 911",
       texto: {
-        pt: "Plataforma para <b>eventos acadêmicos</b> do campus, com busca, filtros e <b>reserva de vagas</b> que nunca passa do limite. Tem <b>11 testes automatizados</b> e <b>pipeline CI/CD</b> no GitHub Actions: o deploy só acontece se o build e os testes passarem.",
-        en: "A platform for <b>campus events</b>, with search, filters and <b>seat booking</b> that never goes over the limit. It has <b>11 automated tests</b> and a <b>CI/CD pipeline</b> on GitHub Actions: it only deploys if the build and tests pass."
+        pt: "Página de fã sobre o <b>Porsche 911</b>, de 1964 até hoje: abertura em tela cheia, <b>linha do tempo interativa</b> das oito gerações com navegação pelas setas do teclado e cards das versões Carrera, Targa, Turbo e GT3. Imagem otimizada de <b>1,9 MB para 100 KB</b>.",
+        en: "A fan page about the <b>Porsche 911</b>, from 1964 to today: a full-screen opening, an <b>interactive timeline</b> of all eight generations with arrow key navigation and cards for the Carrera, Targa, Turbo and GT3. Image optimized from <b>1.9 MB to 100 KB</b>."
       },
-      tipo: { pt: "Aplicação web", en: "Web app" },
-      contexto: {
-        pt: "Projeto da disciplina de Gerência de Configuração e Manutenção de Software · UTFPR",
-        en: "Software Configuration Management and Maintenance course project · UTFPR"
-      },
-      img: "assets/projetos/campus-connect.jpg",
-      url: "lucacoxta.github.io/campus-connect",
-      resumo: {
-        pt: "Plataforma para divulgar e organizar eventos acadêmicos do campus, com controle de vagas e publicação automatizada.",
-        en: "A platform to promote and organize campus events, with seat limits and automated publishing."
-      },
-      desafio: {
-        pt: "Eventos do campus eram divulgados em murais e grupos soltos, sem controle de vagas.",
-        en: "Campus events were spread across bulletin boards and group chats, with no control over seats."
-      },
-      solucao: {
-        pt: "Programação única por data, com cadastro validado, busca sem diferenciar acentos, filtro por tipo e reserva de vagas que nunca passa do limite.",
-        en: "A single schedule by date, with validated sign-up, accent-insensitive search, type filters and seat booking that never goes over the limit."
-      },
-      qualidade: {
-        pt: "11 testes automatizados das regras de negócio e pipeline CI/CD no GitHub Actions: o deploy só acontece se o build e os testes passarem.",
-        en: "11 automated tests for the business rules and a CI/CD pipeline on GitHub Actions: it only deploys if the build and tests pass."
-      },
-      stack: ["JavaScript", "HTML", "CSS", "Node.js", "GitHub Actions"],
-      site: "https://lucacoxta.github.io/campus-connect/",
-      codigo: "https://github.com/lucacoxta/campus-connect"
+      tipo: { pt: "Página de fã", en: "Fan page" },
+      img: "assets/projetos/porsche-911.jpg",
+      url: "lucacoxta.github.io/porsche-911",
+      stack: ["HTML", "CSS", "JavaScript"],
+      site: "https://lucacoxta.github.io/porsche-911/",
+      codigo: "https://github.com/lucacoxta/porsche-911"
     },
     {
       nome: "Atlética Fúria XV de Março",
@@ -173,7 +153,7 @@
 
   // Projetos menores, mostrados em lista
   const outros = [
-    { nome: "Porsche 911", info: { pt: "Página de fã com linha do tempo interativa das gerações", en: "Fan page with an interactive timeline of every generation" }, stack: "HTML · CSS · JavaScript", site: "https://lucacoxta.github.io/porsche-911/", codigo: "https://github.com/lucacoxta/porsche-911" },
+    { nome: "Campus Connect", info: { pt: "Eventos do campus com reserva de vagas, testes e CI/CD · disciplina de Gerência de Configuração", en: "Campus events with seat booking, tests and CI/CD · Configuration Management course" }, stack: "JavaScript · Node.js · CI/CD", site: "https://lucacoxta.github.io/campus-connect/", codigo: "https://github.com/lucacoxta/campus-connect" },
     { nome: "Portal do Rock", info: { pt: "Cards das lendas do rock com busca e filtro por década", en: "Rock legends cards with search and decade filter" }, stack: "HTML · CSS · JavaScript", site: "https://lucacoxta.github.io/portal-do-rock/", codigo: "https://github.com/lucacoxta/portal-do-rock" },
     { nome: { pt: "Laboratório JS", en: "JS Lab" }, info: { pt: "Média escolar, formulário que gera TXT e lista dinâmica", en: "Grade calculator, form to TXT file and dynamic list" }, stack: "HTML · CSS · JavaScript", site: "https://lucacoxta.github.io/exemplos-interativos-js/", codigo: "https://github.com/lucacoxta/exemplos-interativos-js" },
     { nome: "Fúria E-Sports Lookbook", info: { pt: "Lookbook de lançamento do uniforme da equipe de e-sports", en: "Launch lookbook for the e-sports team jersey" }, stack: "HTML · CSS · JavaScript", site: "https://lucacoxta.github.io/furia-esports-lookbook/", codigo: "https://github.com/lucacoxta/furia-esports-lookbook" }
