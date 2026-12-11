@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
   <script>
     // aplica o tema salvo antes de desenhar a página
     try { const t = localStorage.getItem("tema"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -163,21 +163,20 @@
 
     <!-- FORMAÇÃO -->
     <section id="formacao" class="sec sec--alt">
-      <div class="wrap study">
-        <div class="study__intro rv">
-          <p class="eyebrow" data-en="03 / Education">03 / Formação</p>
-          <h2 class="study__title" data-en-html="Always<br><span class=&quot;accent&quot;>learning.</span>">Sempre<br><span class="accent">aprendendo.</span></h2>
-          <p class="study__lead" data-en="My degree, my technical training and the courses I took along the way.">A graduação, a formação técnica e os cursos que fiz pelo caminho.</p>
-          <div class="degrees" id="edu"></div>
-        </div>
-
-        <div class="study__certs rv">
-          <div class="study__head">
-            <p class="about__label" data-en="Certificates">Certificados</p>
-            <span class="study__hint" data-en="Click to view the certificate">Clique para ver o certificado</span>
+      <div class="wrap">
+        <header class="study2__head rv">
+          <div>
+            <p class="eyebrow" data-en="03 / Education">03 / Formação</p>
+            <h2 class="study__title" data-en-html="Education &amp; <span class=&quot;accent&quot;>certificates.</span>">Formação &amp; <span class="accent">certificados.</span></h2>
           </div>
-          <ol class="cert-list" id="certs"></ol>
+          <p class="study__lead" data-en="My degree, my technical training and the courses I took along the way. Click a certificate to see the original.">A graduação, a formação técnica e os cursos que fiz pelo caminho. Clique num certificado para ver o original.</p>
+        </header>
+        <div class="degrees2 rv" id="edu"></div>
+        <div class="study__head study2__sub rv">
+          <p class="about__label"><span data-en="Certificates">Certificados</span> · <span id="cert-total">5</span></p>
+          <span class="study__hint" data-en="Click to view the certificate ↗">Clique para ver o certificado ↗</span>
         </div>
+        <ol class="cert-grid rv" id="certs"></ol>
       </div>
       <img class="cert-preview" id="cert-preview" alt="" aria-hidden="true">
     </section>
@@ -246,6 +245,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=21"></script>
+  <script src="script.js?v=22"></script>
 </body>
 </html>

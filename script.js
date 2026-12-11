@@ -169,8 +169,8 @@
   ];
 
   const formacao = [
-    { quando: { pt: "2022 – em curso", en: "2022 – in progress" }, curso: { pt: "Bacharelado em Engenharia de Software", en: "Bachelor's in Software Engineering" }, inst: { pt: "Universidade Tecnológica Federal do Paraná · Cornélio Procópio", en: "Federal University of Technology – Paraná · Cornélio Procópio" }, tags: { pt: ["Cornélio Procópio", "Em curso"], en: ["Cornélio Procópio", "In progress"] }, logo: "assets/logo-utfpr.png", sigla: "UTFPR" },
-    { quando: { pt: "2024 – 2025", en: "2024 – 2025" }, curso: { pt: "Formação em TIC", en: "ICT Training" }, inst: { pt: "Talento Tech-PR / UEPG · web, mobile, Python, POO e banco de dados", en: "Talento Tech-PR / UEPG · web, mobile, Python, OOP and databases" }, tags: { pt: ["960 horas", "Conceito 9,25"], en: ["960 hours", "Final grade 9.25"] }, logo: "assets/logo-talento-tech.png", sigla: "Talento Tech-PR" }
+    { quando: { pt: "2022 – em curso", en: "2022 – in progress" }, curso: { pt: "Bacharelado em Engenharia de Software", en: "Bachelor's in Software Engineering" }, inst: { pt: "Universidade Tecnológica Federal do Paraná · Cornélio Procópio", en: "Federal University of Technology – Paraná · Cornélio Procópio" }, tags: { pt: ["Cornélio Procópio", "Em curso"], en: ["Cornélio Procópio", "In progress"] }, logo: "assets/logo-utfpr.png", sigla: "UTFPR", destaque: "2022", sub: { pt: "em curso", en: "in progress" } },
+    { quando: { pt: "2024 – 2025", en: "2024 – 2025" }, curso: { pt: "Formação em TIC", en: "ICT Training" }, inst: { pt: "Talento Tech-PR / UEPG · web, mobile, Python, POO e banco de dados", en: "Talento Tech-PR / UEPG · web, mobile, Python, OOP and databases" }, tags: { pt: ["960 horas", "Conceito 9,25"], en: ["960 hours", "Final grade 9.25"] }, logo: "assets/logo-talento-tech.png", sigla: "Talento Tech-PR", destaque: "960h", sub: { pt: "conceito 9,25", en: "final grade 9.25" } }
   ];
 
   const certificados = [
@@ -327,25 +327,26 @@
       : `${ui("maisSkills")} <span aria-hidden="true">+</span>`;
 
     $("#edu").innerHTML = formacao.map((f) => `
-      <article class="degree">
-        <div class="degree__logo"><img src="${f.logo}" alt="${f.sigla}" loading="lazy"></div>
-        <span class="degree__when">${t(f.quando)}</span>
-        <h3>${t(f.curso)}</h3>
-        <p>${t(f.inst)}</p>
-        <div class="degree__tags">${t(f.tags).map((x) => `<span>${x}</span>`).join("")}</div>
+      <article class="degree2">
+        <div class="degree2__logo"><img src="${f.logo}" alt="${f.sigla}" loading="lazy"></div>
+        <div class="degree2__text">
+          <h3>${t(f.curso)}</h3>
+          <p>${t(f.inst)}</p>
+          <span class="degree2__when">${t(f.quando)}</span>
+        </div>
+        <div class="degree2__num"><b>${f.destaque}</b><span>${t(f.sub)}</span></div>
       </article>`).join("");
 
+    $("#cert-total").textContent = certificados.length;
     $("#certs").innerHTML = certificados.map((c, n) => `
       <li>
-        <button class="cert-row" data-cert="${n}" data-thumb="${c.paginas[0]}">
-          <span class="cert-row__num">${String(n + 1).padStart(2, "0")}</span>
-          <img class="cert-row__thumb" src="${c.paginas[0]}" alt="" loading="lazy">
-          <span class="cert-row__text">
+        <button class="cert-card" data-cert="${n}">
+          <span class="cert-card__img"><img src="${c.paginas[0]}" alt="" loading="lazy"></span>
+          <span class="cert-card__text">
             <strong>${t(c.nome)}</strong>
             <span>${c.org} · ${t(c.data)}</span>
             <small>${t(c.info)}${c.paginas.length > 1 ? " · " + c.paginas.length + " " + ui("paginas") : ""}</small>
           </span>
-          <span class="cert-row__go" aria-hidden="true">↗</span>
         </button>
       </li>`).join("");
 
