@@ -84,7 +84,7 @@
         en: "Official website of UTFPR-CP's student sports association, with <b>7 pages</b> in Fúria's black and yellow identity: sports with <b>direct WhatsApp contact</b>, the board and a serverless form. Images optimized from <b>40 MB to 1.4 MB</b>."
       },
       tipo: { pt: "Site institucional", en: "Institutional website" },
-      img: "assets/projetos/furia.jpg",
+      img: "assets/projetos/furia.jpg?v=2",
       url: "lucacoxta.github.io/site-atletica-furia",
       resumo: {
         pt: "Site oficial da atlética da UTFPR-CP, criado para fortalecer a marca e aproximar a comunidade acadêmica.",
